@@ -6,11 +6,11 @@
   <meta name="description" content="Inaway_Gallery. Håndmalede originaler i akryl. Se malerierne og kontakt mig på Instagram.">
   <title>Inaway_Gallery</title>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="preload" href="images/studio.webp" as="image">
-  <script defer src="gallery.js?v=3"></script>
-  <script defer src="text.js?v=3"></script>
-  <script defer src="main.js?v=3"></script>
+  <script defer src="gallery.js?v=4"></script>
+  <script defer src="text.js?v=4"></script>
+  <script defer src="main.js?v=4"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -30,6 +30,7 @@
     <a class="brand" href="#top"><img src="images/signature.svg" alt="Inaway_Gallery"></a>
     <nav id="navigation">
       <a href="#gallery" data-text="gallery"></a>
+      <a href="#homes" data-text="homes" hidden></a>
       <a href="#about" data-text="about"></a>
       <a href="#contact" data-text="contact"></a>
     </nav>
@@ -84,6 +85,10 @@
       <div id="works"></div>
       <noscript>Aktivér JavaScript for at se galleriet. Please enable JavaScript to view the paintings.</noscript>
     </section>
+    <section class="wrap" id="homes" hidden>
+      <h2 id="homes-title" data-text="homes"></h2>
+      <div id="home-photos"></div>
+    </section>
     <section class="wrap about" id="about">
       <div>
         <h2 data-text="about"></h2>
@@ -106,7 +111,7 @@
     <a href="#top"><span data-text="top"></span><svg class="icon up"><use href="#arrow"/></svg></a>
   </footer>
 
-  <dialog aria-labelledby="painting-title">
+  <dialog id="painting-viewer" aria-labelledby="painting-title">
     <div class="viewer">
       <button id="close" data-label="close"><svg class="icon"><use href="#cross"/></svg></button>
       <div class="full">
@@ -141,6 +146,15 @@
           <textarea hidden id="message" rows="5" readonly data-label="manual"></textarea>
         </div>
       </section>
+    </div>
+  </dialog>
+  <dialog id="home-viewer" aria-labelledby="homes-title">
+    <button id="home-close" data-label="close"><svg class="icon"><use href="#cross"/></svg></button>
+    <img id="home-image" alt="">
+    <div id="home-controls">
+      <button id="home-previous" data-label="prevPhoto"><svg class="icon left"><use href="#arrow"/></svg></button>
+      <span id="home-position" aria-live="polite"></span>
+      <button id="home-next" data-label="nextPhoto"><svg class="icon right"><use href="#arrow"/></svg></button>
     </div>
   </dialog>
 </body>

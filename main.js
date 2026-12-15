@@ -3,7 +3,12 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
 const works = $("#works");
-const dialog = $("dialog");
+const dialog = $("#painting-viewer");
+const homeViewer = $("#home-viewer");
+const customerPhotos = (gallery.customerPhotos || []).map(item =>
+  typeof item === "string" ? { image: item } : item
+);
+let homeIndex = 0;
 const featured = gallery.paintings.find(p => p.id === gallery.featured) || gallery.paintings[0];
 const instagram = "https://www.instagram.com/" + gallery.instagram + "/";
 let filter = "all";
@@ -16,10 +21,14 @@ function description(painting) {
   return (lang === "da" ? painting.altDa : painting.altEn) || painting[lang];
 }
 
+function isSold(painting) {
+  return painting.status === "sold" || customerPhotos.some(p => p.painting === painting.id);
+}
+
 function details(painting) {
   return [
     painting.medium?.[lang] || words.medium,
-    words[painting.status]
+    isSold(painting) ? words.sold : words[painting.status]
   ].filter(Boolean).join(" · ");
 }
 
@@ -79,7 +88,46 @@ function setLanguage(code) {
   $("#featured").alt = description(featured);
   $(".frame").setAttribute("aria-label", words.open + " · " + featured[lang]);
   renderGallery();
+  renderHomes();
 }
+
+function renderHomes() {
+  const grid = $("#home-photos");
+  grid.replaceChildren();
+  $("#homes").hidden = !customerPhotos.length;
+  $('a[href="#homes"]').hidden = !customerPhotos.length;
+  customerPhotos.forEach((photo, i) => {
+    const button = document.createElement("button");
+    button.className = "photo";
+    const image = new Image();
+    image.loading = "lazy";
+    image.alt = photo[lang] || words.homes + " · " + (i + 1);
+    image.src = photo.image;
+    button.append(image, $(".frame .expand").cloneNode(true));
+    button.onclick = () => openHome(i);
+    grid.append(button);
+  });
+}
+
+function openHome(i) {
+  homeIndex = (i + customerPhotos.length) % customerPhotos.length;
+  const photo = customerPhotos[homeIndex];
+  $("#home-image").src = photo.image;
+  $("#home-image").alt = photo[lang] || words.homes;
+  $("#home-controls").hidden = customerPhotos.length < 2;
+  $("#home-position").textContent = (homeIndex + 1) + " / " + customerPhotos.length;
+  if (!homeViewer.open) homeViewer.showModal();
+}
+$("#home-close").onclick = () => homeViewer.close();
+$("#home-previous").onclick = () => openHome(homeIndex - 1);
+$("#home-next").onclick = () => openHome(homeIndex + 1);
+homeViewer.onclick = event => {
+  if (event.target === homeViewer) homeViewer.close();
+};
+homeViewer.onkeydown = event => {
+  if (event.key === "ArrowLeft") openHome(homeIndex - 1);
+  if (event.key === "ArrowRight") openHome(homeIndex + 1);
+};
 
 // Always show the whole painting first. Only the labelled detail view is magnified.
 function renderPhotos(painting) {
@@ -87,6 +135,9 @@ function renderPhotos(painting) {
   for (const item of painting.photos || []) {
     const label = item[lang] || words.photo + " " + (photos.length + 1);
     photos.push({ image: item.image || item, label, alt: label });
+  }
+  for (const item of customerPhotos.filter(p => p.painting === painting.id)) {
+    photos.push({ image: item.image, label: words.homes, alt: item[lang] || words.homes });
   }
   if (painting.detail) {
     photos.push({ image: painting.image, label: words.detail, alt: words.detail + " · " + painting[lang], detail: painting.detail });
@@ -166,7 +217,7 @@ function openPainting(i, fromHistory = false) {
   const size = painting.size?.trim().replace(/\s*cm$/i, "").replace(/\s*[x×]\s*/i, " × ");
   $("#dimensions").hidden = !size;
   $("#size").textContent = size ? size + " cm" : "";
-  $("#inquiry").hidden = painting.status === "sold";
+  $("#inquiry").hidden = isSold(painting);
   $("#question").textContent = painting.status === "available" ? words.askAvailable : words.ask;
   $("#copy").textContent = words.copy;
   $("#message").hidden = true;

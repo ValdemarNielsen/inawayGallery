@@ -7,6 +7,10 @@
 const gallery = {
   instagram: "inaway_gallery",
   featured: "geometry",
+  // Photos received from buyers. Add one image path per line, in quotes.
+  // Optional: link a photo to a sold painting by its id (see README).
+  customerPhotos: [
+  ],
   // Add extra photographs to photos, for example ["images/side.jpg", "images/back.jpg"].
   // detail is an optional focal point for a closer look at the main photo.
   paintings: [

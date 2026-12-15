@@ -2,6 +2,7 @@
 const translations = {
   da: {
     gallery: "Galleri", about: "Om mig", contact: "Kontakt", home: "Til forsiden",
+    homes: "Hjemme hos jer", prevPhoto: "Forrige billede", nextPhoto: "Næste billede",
     photo: "Billede", photos: "Billeder af maleriet", original: "Hele maleriet", detail: "Udsnit",
     share: "Kopiér link", shared: "Link kopieret", manualLink: "Markér og kopiér linket",
     title: "Håndmalede", emphasis: "originaler", browse: "Se malerier",
@@ -19,6 +20,7 @@ const translations = {
   },
   en: {
     gallery: "Gallery", about: "About me", contact: "Contact", home: "Home",
+    homes: "In your homes", prevPhoto: "Previous photo", nextPhoto: "Next photo",
     photo: "Photo", photos: "Photos of the painting", original: "Full painting", detail: "Detail",
     share: "Copy link", shared: "Link copied", manualLink: "Select and copy the link",
     title: "Hand painted", emphasis: "originals", browse: "View paintings",

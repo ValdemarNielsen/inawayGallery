@@ -38,6 +38,19 @@ For a more descriptive thumbnail, you can replace a filename in the list with an
 
 The optional `detail` field adds a magnified view of the existing photograph. The two percentages set its horizontal and vertical focal point. Remove the field to omit the detail view. If there are no other views, the thumbnail row disappears automatically.
 
+## Customer photographs
+
+Upload the photos you have permission to publish to [images](images). Add their paths to `customerPhotos` at the top of [gallery.js](gallery.js). The **Hjemme hos jer** / **In your homes** section and navigation link appear automatically with the first photo. Leave the list empty to hide both.
+
+```js
+customerPhotos: [
+  "images/room1.jpg",
+  { image: "images/room2.jpg", painting: "geometry", da: "Geometri over sofaen", en: "Geometry above the sofa" }
+],
+```
+
+A plain filename adds a standalone photo. The optional `painting` ID also adds that photo to the matching painting’s thumbnails and marks the work sold while it is linked. Use `status: "sold"` on the painting itself to keep it sold after you remove the photo. The optional Danish and English descriptions are for screen readers. Photos are displayed without names, captions or purchasing controls.
+
 ## Share a painting
 
 Open the painting on the public site and select **Copy link** or **Kopiér link**. The link opens that painting in the current language, for example [Geometri](https://valdemarnielsen.github.io/inawayGallery/?painting=geometry&lang=da). Keep the painting's `id` unchanged when updating its name or moving it in the gallery so existing links continue to work.
