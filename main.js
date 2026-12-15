@@ -77,7 +77,9 @@ function renderGallery() {
     preview.onclick = card.querySelector(".caption").onclick = () => openPainting(i);
     const expand = card.querySelector(".expand");
     expand.setAttribute("aria-label", words.enlarge + " · " + painting[lang]);
-    expand.onclick = () => zoom.open(img, { images: selection.map(p => ({ src: p.image, alt: description(p) })), index: i });
+    expand.onclick = () => zoom.open(img, {
+      images: selection.map(p => ({ src: p.image, alt: description(p), painting: p.id })), index: i
+    });
     works.append(card);
     observer.observe(card);
   });
@@ -122,7 +124,7 @@ function selectHome(i) {
 
 $("#home-photo").onclick = $("#enlarge-home").onclick = () => {
   zoom.open($("#customer-image"), {
-    images: customerPhotos.map(photo => ({ src: photo.image, alt: photo[lang] || words.homes })),
+    images: customerPhotos.map(photo => ({ src: photo.image, alt: photo[lang] || words.homes, painting: photo.painting })),
     index: homeIndex, onChange: selectHome
   });
 };
@@ -157,8 +159,8 @@ function renderPhotos(painting) {
     art.src = photo.image;
     art.alt = photo.alt;
     const focus = photo.detail?.split(" ").map(value => parseFloat(value) / 100);
-    $("#open-full").onclick = () => zoom.open(art, { focus });
-    $("#zoom-art").onclick = () => zoom.open(art, { focus, magnify: true });
+    $("#open-full").onclick = () => zoom.open(art, { painting: painting.id, focus });
+    $("#zoom-art").onclick = () => zoom.open(art, { painting: painting.id, focus, magnify: true });
     art.style.objectPosition = photo.detail || "center";
     art.style.transformOrigin = photo.detail || "center";
     $(".stage").classList.toggle("detail-view", Boolean(photo.detail));
@@ -180,7 +182,11 @@ function renderPhotos(painting) {
       }
       preview.append(thumb);
       button.append(preview);
-      button.onclick = () => selectPhoto(i);
+      button.onclick = () => {
+        if (button.getAttribute("aria-pressed") === "true") return;
+        selectPhoto(i);
+        window.galleryEvent?.(photo.detail ? "Udsnit vist" : "Foto skiftet", painting.id);
+      };
       strip.append(button);
     });
   }
@@ -234,13 +240,16 @@ function openPainting(i, fromHistory = false) {
   $("#message").value = words.message.replace("{title}", name);
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
+  window.galleryEvent?.("Maleri åbnet", painting.id);
 }
 
 $("#copy").addEventListener("click", async () => {
+  const painting = selection[index];
   const message = $("#message");
   const original = message.value;
   try {
     await navigator.clipboard.writeText(original);
+    window.galleryEvent?.("Forespørgsel kopieret", painting.id);
     if (original === message.value) $("#copy").textContent = words.copied;
   } catch {
     message.hidden = false;
@@ -250,10 +259,12 @@ $("#copy").addEventListener("click", async () => {
 });
 
 $("#share").onclick = async () => {
+  const painting = selection[index];
   const field = $("#share-url");
   const url = field.value;
   try {
     await navigator.clipboard.writeText(url);
+    window.galleryEvent?.("Link kopieret", painting.id);
     if (field.value === url) $("#share span").textContent = words.shared;
   } catch {
     if (field.value !== url) return;
@@ -313,12 +324,18 @@ for (const button of all("[data-lang]")) {
     if (location.protocol !== "file:") history.replaceState(null, "", url);
   };
 }
-for (const link of all("[data-instagram]")) link.href = instagram;
+for (const link of all("[data-instagram]")) {
+  link.href = instagram;
+  link.addEventListener("click", () => {
+    if (dialog.contains(link)) window.galleryEvent?.("Klik på Instagram", selection[index].id);
+    else window.galleryEvent?.("Instagram fra forsiden");
+  });
+}
 $("#username").textContent = "@" + gallery.instagram;
 if (featured.pixels) $("#featured").style.aspectRatio = "auto " + featured.pixels.join(" / ");
 $("#featured").src = featured.image;
 $("#open-featured").onclick = () => showById(featured.id);
-$(".frame .expand").onclick = () => zoom.open($("#featured"));
+$(".frame .expand").onclick = () => zoom.open($("#featured"), { painting: featured.id });
 
 const initialURL = new URL(location.href);
 let initial = initialURL.searchParams.get("lang");

@@ -1,6 +1,10 @@
 // Public site copy. Keep the same keys in both languages.
 const translations = {
   da: {
+    statsSettings: "Statistik", statsMore: "Hvad bliver registreret?",
+    statsQuestion: "Må jeg bruge Umami til at tælle besøg og se, hvilke malerier du kigger på?",
+    statsInfo: "Umami registrerer besøg, hvor du kommer fra, din enhedstype og hvilke billeder du åbner eller zoomer ind på. Jeg kan se, hvor ofte nogen kopierer et link eller en forespørgsel og klikker på Instagram. Ingen beskeder bliver sendt til Umami. Statistikken gemmes i seks måneder. Du kan ændre dit valg under Statistik nederst på siden.",
+    statsYes: "Ja tak", statsNo: "Nej tak",
     gallery: "Galleri", about: "Om mig", contact: "Kontakt", home: "Til forsiden",
     zoomIn: "Zoom ind", zoomOut: "Zoom ud", fit: "Vis hele billedet",
     homesFirst: "Hjemme", homesLast: "hos jer", enlarge: "Se i fuld størrelse",
@@ -21,6 +25,10 @@ const translations = {
     manual: "Markér og kopiér beskeden", result: "malerier", menu: "Menu"
   },
   en: {
+    statsSettings: "Analytics", statsMore: "What gets recorded?",
+    statsQuestion: "May I use Umami to count visits and see which paintings you open?",
+    statsInfo: "Umami records visits, referring sites, device type, country, paintings opened and zooms. I can see how often people copy a link or enquiry and click through to Instagram. No messages are sent to Umami. Statistics are kept for six months. You can change your choice under Analytics at the bottom of the page.",
+    statsYes: "Yes, allow", statsNo: "No thanks",
     gallery: "Gallery", about: "About me", contact: "Contact", home: "Home",
     zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit to screen",
     homesFirst: "In your", homesLast: "homes", enlarge: "View full size",

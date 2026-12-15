@@ -5,6 +5,8 @@
 // Set status to "available" or "sold" only when confirmed. Otherwise leave it out.
 // The titles below are descriptive working titles, based on the photos.
 const gallery = {
+  // Only the public data-website-id from Umami Cloud. Leave empty to turn analytics off.
+  umamiWebsiteId: "",
   instagram: "inaway_gallery",
   featured: "geometry",
   // Photos received from buyers. Add one image path per line, in quotes.

@@ -63,6 +63,18 @@ The viewer in [zoom.js](zoom.js) also handles customer photographs. For the clea
 
 Open the painting on the public site and select **Copy link** or **Kopiér link**. The link opens that painting in the current language, for example [Geometri](https://valdemarnielsen.github.io/inawayGallery/?painting=geometry&lang=da). Keep the painting's `id` unchanged when updating its name or moving it in the gallery so existing links continue to work.
 
+## Visitor statistics
+
+1. Sign up for [Umami Cloud](https://cloud.umami.is/signup). Choose the free Hobby plan and EU data region. Under **Websites** add **Inaway_Gallery** with domain `valdemarnielsen.github.io`.
+2. Under **Edit** and **Tracking code**, find the public `data-website-id`. Paste only that value between the quotes of `umamiWebsiteId` in [gallery.js](gallery.js). Never put a password or API key in the repository. An empty value disables the feature and hides the prompt.
+3. After publishing, visit the gallery, agree to analytics, open a painting and try Zoom. Check **Realtime** in Umami. For trends, use **Overview** and set the date range. In **Events**, filter by an action and open **Properties** to see counts by **Maleri**. Both languages use the Danish title.
+
+**Maleri åbnet** counts opening a painting or moving to another painting, including a direct link. It ignores gallery thumbnails that someone only scrolled past. **Zoom** counts entering magnification, once per zoom in from the full picture. **Udsnit vist** and **Foto skiftet** count thumbnail selections. **Hjemme hos jer** counts enlarged customer photos.
+
+**Klik på Instagram** counts clicks from a specific painting. **Instagram fra forsiden** counts the general profile links. **Link kopieret** and **Forespørgsel kopieret** count successful clipboard copies. These are signs of interest. They do not confirm a message or sale.
+
+[insights.js](insights.js) loads Umami only on the production hostname and only after consent. Visitors can change their choice in the footer. The figures exclude people who decline, use supported privacy signals or block analytics. The site sends no enquiry text or URL parameters. If you change domains, update the hostname in that file and the existing website in Umami.
+
 ## Other changes
 
 * Set `featured` in [gallery.js](gallery.js) to the id of the painting you want on the wall. A landscape image close to 7:5 fits well. The frame is a visual mockup and does not indicate the painting's real size. The room background is generated. The photo of the painting is separate.

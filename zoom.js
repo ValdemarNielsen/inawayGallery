@@ -41,6 +41,7 @@ const zoom = (() => {
   }
 
   function setScale(value, focus) {
+    if (scale === 1 && value > 1) window.galleryEvent?.("Zoom", photos[current].painting);
     scale = Math.max(1, Math.min(4, value));
     if (focus) [x, y] = focus.map(clamp);
     if (scale === 1) x = y = .5;
@@ -54,6 +55,10 @@ const zoom = (() => {
     image.style.visibility = "hidden";
     image.alt = item.alt;
     image.src = item.src;
+    // Opening the full photo from details is still the same painting view.
+    if (onChange) window.galleryEvent?.("Hjemme hos jer", item.painting);
+    else if (!document.getElementById("painting-viewer").open) window.galleryEvent?.("Maleri åbnet", item.painting);
+    scale = 1;
     setScale(focus ? 2.5 : magnify ? 2 : 1, focus || [.5, .5]);
   }
 
@@ -65,7 +70,7 @@ const zoom = (() => {
 
   // Keep the full photo one Back gesture away from the underlying page or details.
   function open(source, options = {}, fromHistory = false) {
-    photos = options.images || [{ src: source.src, alt: source.alt }];
+    photos = options.images || [{ src: source.src, alt: source.alt, painting: options.painting }];
     onChange = options.onChange;
     view.querySelector("#zoom-navigation").hidden = photos.length < 2;
     for (const button of view.querySelectorAll("button")) button.title = button.getAttribute("aria-label");

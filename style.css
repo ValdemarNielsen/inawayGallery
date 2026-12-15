@@ -233,6 +233,26 @@ button.expand:focus-visible { pointer-events: auto }
 footer { font-size: 14px; padding-block: 30px }
 footer a { gap: 10px }
 
+/* Optional analytics. The gallery works the same with either choice. */
+#stats-settings { min-height: 44px; text-decoration: underline; text-underline-offset: 4px }
+#stats-choice {
+  position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); right: 16px; z-index: 4;
+  width: min(390px, 100% - 32px); padding: 18px 20px; font-size: 15px;
+  max-height: 80svh; overflow-y: auto; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: 0 6px 24px #251d1226; border-radius: 6px;
+}
+#stats-choice details { margin: 8px 0 14px; font-size: 14px; color: var(--muted) }
+#stats-choice summary { cursor: pointer }
+#stats-choice details p { margin-top: 6px }
+#stats-choice div { display: flex; gap: 10px }
+#stats-choice button { flex: 1; border: 1px solid var(--ink); border-radius: 3px; min-height: 44px }
+#stats-choice button:hover { background: #f0ece4 }
+body:has(dialog[open]) #stats-choice { display: none }
+@media (max-width: 440px) {
+  footer { flex-wrap: wrap; gap: 8px }
+  #stats-settings { order: 1; flex-basis: 100% }
+}
+
 /* Painting viewer */
 body:has(dialog[open]) { overflow: hidden }
 dialog { width: min(96vw, 1730px); max-width: none; max-height: 96dvh; padding: 0; border: none; color: inherit; background: var(--paper) }

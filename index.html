@@ -6,12 +6,13 @@
   <meta name="description" content="Inaway_Gallery. Håndmalede originaler i akryl. Se malerierne og kontakt mig på Instagram.">
   <title>Inaway_Gallery</title>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <link rel="preload" href="images/studio.webp" as="image">
-  <script defer src="gallery.js?v=8"></script>
-  <script defer src="text.js?v=8"></script>
-  <script defer src="zoom.js?v=8"></script>
-  <script defer src="main.js?v=8"></script>
+  <script defer src="gallery.js?v=9"></script>
+  <script defer src="text.js?v=9"></script>
+  <script defer src="insights.js?v=9"></script>
+  <script defer src="zoom.js?v=9"></script>
+  <script defer src="main.js?v=9"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -129,8 +130,21 @@
 
   <footer class="wrap">
     <span>© Inaway_Gallery</span>
+    <button id="stats-settings" data-text="statsSettings" aria-controls="stats-choice" aria-expanded="false" hidden></button>
     <a href="#top"><span data-text="top"></span><svg class="icon up"><use href="#arrow"/></svg></a>
   </footer>
+
+  <aside id="stats-choice" aria-labelledby="stats-question" hidden>
+    <p id="stats-question" data-text="statsQuestion"></p>
+    <details>
+      <summary data-text="statsMore"></summary>
+      <p data-text="statsInfo"></p>
+    </details>
+    <div>
+      <button id="stats-no" data-text="statsNo"></button>
+      <button id="stats-yes" data-text="statsYes"></button>
+    </div>
+  </aside>
 
   <dialog id="painting-viewer" aria-labelledby="painting-title">
     <div class="viewer">
