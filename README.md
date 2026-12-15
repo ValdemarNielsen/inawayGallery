@@ -53,6 +53,12 @@ customerPhotos: [
 
 A plain filename adds a standalone photo. The optional `painting` ID also adds that photo to the matching painting’s thumbnails and marks the work sold while it is linked. Use `status: "sold"` on the painting itself to keep it sold after you remove the photo. The optional Danish and English descriptions are for screen readers. Photos are displayed without names, captions or purchasing controls.
 
+## View and zoom
+
+Select a painting to see its information. The square icon opens the full photo directly. In the painting details, **Zoom** opens a closer view. Click or tap the enlarged photo to switch between the full picture and a close view. Move the pointer or drag on a phone to explore the details. Select the percentage to fit the whole photo again.
+
+The viewer in [zoom.js](zoom.js) also handles customer photographs. For the clearest close views, upload the largest sharp photo you have.
+
 ## Share a painting
 
 Open the painting on the public site and select **Copy link** or **Kopiér link**. The link opens that painting in the current language, for example [Geometri](https://valdemarnielsen.github.io/inawayGallery/?painting=geometry&lang=da). Keep the painting's `id` unchanged when updating its name or moving it in the gallery so existing links continue to work.

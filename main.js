@@ -4,7 +4,7 @@ const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
 const works = $("#works");
 const dialog = $("#painting-viewer");
-const homeViewer = $("#home-viewer");
+
 const customerPhotos = (gallery.customerPhotos || []).map(item =>
   typeof item === "string" ? { image: item } : item
 );
@@ -58,10 +58,11 @@ function renderGallery() {
   }
   $("#count").textContent = selection.length + " " + words.result;
   selection.forEach((painting, i) => {
-    const card = document.createElement("button");
+    const card = document.createElement("article");
     card.className = "card";
-    card.innerHTML = '<span class="photo"><img alt=""><span class="expand" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg></span></span>' +
-      '<span class="caption"><span class="name"></span><span class="meta"></span></span>';
+    card.innerHTML = '<button class="photo"><img alt=""></button>' +
+      '<button class="expand"><svg class="icon"><use href="#expand"/></svg></button>' +
+      '<button class="caption"><span class="name"></span><span class="meta"></span></button>';
     const img = card.querySelector("img");
     img.alt = description(painting);
     if (painting.pixels) [img.width, img.height] = painting.pixels;
@@ -69,7 +70,12 @@ function renderGallery() {
     img.src = painting.image;
     card.querySelector(".name").textContent = painting[lang];
     card.querySelector(".meta").textContent = details(painting);
-    card.addEventListener("click", () => openPainting(i));
+    const preview = card.querySelector(".photo");
+    preview.setAttribute("aria-label", words.open + " · " + painting[lang]);
+    preview.onclick = card.querySelector(".caption").onclick = () => openPainting(i);
+    const expand = card.querySelector(".expand");
+    expand.setAttribute("aria-label", words.enlarge + " · " + painting[lang]);
+    expand.onclick = () => zoom.open(img, { images: selection.map(p => ({ src: p.image, alt: description(p) })), index: i });
     works.append(card);
     observer.observe(card);
   });
@@ -86,7 +92,7 @@ function setLanguage(code) {
   for (const node of all("[data-label]")) node.setAttribute("aria-label", words[node.dataset.label]);
   for (const button of all("[data-lang]")) button.setAttribute("aria-pressed", button.dataset.lang === lang);
   $("#featured").alt = description(featured);
-  $(".frame").setAttribute("aria-label", words.open + " · " + featured[lang]);
+  $("#open-featured").setAttribute("aria-label", words.open + " · " + featured[lang]);
   renderGallery();
   renderHomes();
 }
@@ -95,7 +101,7 @@ function setLanguage(code) {
 function renderHomes() {
   $("#homes").hidden = !customerPhotos.length;
   $('a[href="#homes"]').hidden = !customerPhotos.length;
-  $(".homes-pager").hidden = $("#home-controls").hidden = customerPhotos.length < 2;
+  $(".homes-pager").hidden = customerPhotos.length < 2;
   if (customerPhotos.length) selectHome(homeIndex);
 }
 
@@ -103,29 +109,24 @@ function selectHome(i) {
   homeIndex = (i + customerPhotos.length) % customerPhotos.length;
   const photo = customerPhotos[homeIndex];
   const preview = $("#customer-image");
+  const pixels = photo.pixels || gallery.paintings.find(p => p.image === photo.image)?.pixels;
+  preview.style.aspectRatio = pixels ? "auto " + pixels.join(" / ") : "";
   preview.alt = photo[lang] || words.homes + " · " + (homeIndex + 1);
   preview.src = photo.image;
   $("#home-photo").setAttribute("aria-label", words.enlarge + " · " + preview.alt);
   const position = (homeIndex + 1) + " / " + customerPhotos.length;
-  $("#home-position").textContent = $("#photo-count").textContent = position;
-  if (homeViewer.open) updateHomeImage();
+  $("#photo-count").textContent = position;
 }
 
-function updateHomeImage() {
-  $("#home-image").src = $("#customer-image").src;
-  $("#home-image").alt = $("#customer-image").alt;
-}
 $("#home-photo").onclick = $("#enlarge-home").onclick = () => {
-  updateHomeImage();
-  homeViewer.showModal();
+  zoom.open($("#customer-image"), {
+    images: customerPhotos.map(photo => ({ src: photo.image, alt: photo[lang] || words.homes })),
+    index: homeIndex, onChange: selectHome
+  });
 };
-$("#home-close").onclick = () => homeViewer.close();
-$("#photo-back").onclick = $("#home-previous").onclick = () => selectHome(homeIndex - 1);
-$("#photo-forward").onclick = $("#home-next").onclick = () => selectHome(homeIndex + 1);
-homeViewer.onclick = event => {
-  if (event.target === homeViewer) homeViewer.close();
-};
-homeViewer.onkeydown = $("#homes").onkeydown = event => {
+$("#photo-back").onclick = () => selectHome(homeIndex - 1);
+$("#photo-forward").onclick = () => selectHome(homeIndex + 1);
+$("#homes").onkeydown = event => {
   if (customerPhotos.length < 2) return;
   if (event.key === "ArrowLeft") selectHome(homeIndex - 1);
   if (event.key === "ArrowRight") selectHome(homeIndex + 1);
@@ -153,6 +154,9 @@ function renderPhotos(painting) {
     const art = $("#art");
     art.src = photo.image;
     art.alt = photo.alt;
+    const focus = photo.detail?.split(" ").map(value => parseFloat(value) / 100);
+    $(".stage").onclick = () => zoom.open(art, { focus });
+    $("#zoom-art").onclick = () => zoom.open(art, { focus, magnify: true });
     art.style.objectPosition = photo.detail || "center";
     art.style.transformOrigin = photo.detail || "center";
     $(".stage").classList.toggle("detail-view", Boolean(photo.detail));
@@ -263,6 +267,7 @@ dialog.addEventListener("close", () => {
   if (history.state?.viewer) history.back();
 });
 window.addEventListener("popstate", () => {
+  zoom.close();
   const id = new URLSearchParams(location.search).get("painting");
   if (id) showById(id, true);
   else if (dialog.open) dialog.close();
@@ -308,7 +313,8 @@ for (const link of all("[data-instagram]")) link.href = instagram;
 $("#username").textContent = "@" + gallery.instagram;
 if (featured.pixels) $("#featured").style.aspectRatio = "auto " + featured.pixels.join(" / ");
 $("#featured").src = featured.image;
-$(".frame").onclick = () => showById(featured.id);
+$("#open-featured").onclick = () => showById(featured.id);
+$(".frame .expand").onclick = () => zoom.open($("#featured"));
 
 const initialURL = new URL(location.href);
 let initial = initialURL.searchParams.get("lang");
@@ -323,4 +329,10 @@ if (linkedPainting) {
   }
   showById(linkedPainting, Boolean(history.state?.viewer));
 }
-window.addEventListener("resize", layout);
+// Ignore height changes when a phone's address bar appears or disappears.
+let pageWidth = window.innerWidth;
+window.addEventListener("resize", () => {
+  if (pageWidth === window.innerWidth) return;
+  pageWidth = window.innerWidth;
+  layout();
+});

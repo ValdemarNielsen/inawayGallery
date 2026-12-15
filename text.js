@@ -2,6 +2,7 @@
 const translations = {
   da: {
     gallery: "Galleri", about: "Om mig", contact: "Kontakt", home: "Til forsiden",
+    zoomIn: "Zoom ind", zoomOut: "Zoom ud", fit: "Vis hele billedet",
     homesFirst: "Hjemme", homesLast: "hos jer", enlarge: "Se i fuld størrelse",
     homes: "Hjemme hos jer", prevPhoto: "Forrige billede", nextPhoto: "Næste billede",
     photo: "Billede", photos: "Billeder af maleriet", original: "Hele maleriet", detail: "Udsnit",
@@ -21,6 +22,7 @@ const translations = {
   },
   en: {
     gallery: "Gallery", about: "About me", contact: "Contact", home: "Home",
+    zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit to screen",
     homesFirst: "In your", homesLast: "homes", enlarge: "View full size",
     homes: "In your homes", prevPhoto: "Previous photo", nextPhoto: "Next photo",
     photo: "Photo", photos: "Photos of the painting", original: "Full painting", detail: "Detail",

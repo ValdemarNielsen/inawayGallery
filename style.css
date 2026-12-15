@@ -76,8 +76,9 @@ nav a:hover::after, [aria-pressed=true]::after, .filters button:hover::after { t
     -.28vw .38vw .5vw #42281266, -.86vw 1.1vw 1.2vw #5336214f, -1.5vw 1.5vw 2.7vw #6a402433;
   width: max-content;
 }
+#open-featured { display: block }
 .frame img { max-width: 38vw; max-height: 24.7vw; width: auto; height: auto; object-fit: contain; border: .17vw solid #413122 }
-.frame::after { content: ""; position: absolute; inset: .42vw; box-shadow: inset .17vw .15vw .36vw #2615078f; background: linear-gradient(115deg,#512c130f,#ffcf7e08) }
+.frame::after { content: ""; pointer-events: none; position: absolute; inset: .42vw; box-shadow: inset .17vw .15vw .36vw #2615078f; background: linear-gradient(115deg,#512c130f,#ffcf7e08) }
 .welcome { padding-left: 10.1vw; padding-bottom: .6vw }
 h1 { font: 6.5vw/.95 var(--serif); letter-spacing: -.055em; color: #252019 }
 h1 em { display: block; letter-spacing: -.048em }
@@ -97,7 +98,10 @@ h1 em { display: block; letter-spacing: -.048em }
 .filters { gap: clamp(26px, 2.5vw, 52px); align-self: flex-end; padding-bottom: 3px }
 .filters button[aria-pressed=false] { color: var(--muted) }
 #works { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 0 var(--gap); grid-auto-rows: 1px; align-items: start }
-.card { display: block; text-align: left; width: 100% }
+.card { display: grid; grid-template-columns: minmax(0, 1fr); text-align: left; width: 100% }
+.card .photo, .card .expand { grid-area: 1 / 1 }
+.card .expand { position: relative; place-self: end; margin: 14px; right: auto; bottom: auto }
+.card .caption { grid-area: 2 / 1; text-align: left }
 .photo { display: block; position: relative; background: #eee9e0; transition: box-shadow .25s ease }
 .photo img { width: 100%; height: auto; object-fit: contain }
 /* Let the frame and shadow indicate a click without moving the artwork. */
@@ -108,10 +112,16 @@ h1 em { display: block; letter-spacing: -.048em }
   opacity: 0; transition: opacity .2s ease;
 }
 .expand .icon { width: 19px; height: 19px; stroke-linejoin: round }
-#home-photo:focus-visible .expand, .card:focus-visible .expand, .frame:focus-visible .expand { opacity: 1 }
+#home-photo:focus-visible .expand, .card:focus-within .expand, .frame:focus-within .expand { opacity: 1 }
+button.expand { cursor: zoom-in }
+button.expand:focus-visible { pointer-events: auto }
+@media (hover: none) {
+  button.expand { opacity: 1; pointer-events: auto; width: 36px; height: 36px }
+}
 @media (hover: hover) and (pointer: fine) {
   .card:hover .photo { box-shadow: 0 10px 24px #291b1040, 0 3px 7px #291b1024 }
   #home-photo:hover .expand, .card:hover .expand, .frame:hover .expand { opacity: 1 }
+  .card:hover button.expand, .frame:hover button.expand { pointer-events: auto }
 }
 .caption { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; justify-content: space-between }
 .name { font: clamp(26px, 2.1vw, 42px)/1.1 var(--serif); letter-spacing: -.025em }
@@ -165,15 +175,47 @@ h1 em { display: block; letter-spacing: -.048em }
   #homes-title { align-self: center; text-align: center; font-size: clamp(40px, 11vw, 68px) }
   #homes-title em { display: inline }
   .homes-stage { width: 100%; height: auto; margin-top: 30px }
-  #customer-image { max-height: min(105vw, 57dvh); border-width: 7px }
+  /* Phone browser bars change the visible height as visitors scroll. */
+  #customer-image { max-height: min(105vw, 440px); border-width: 7px }
   .homes-actions { order: 1; align-self: center; text-align: center; margin-top: 16px }
   .homes-pager:not([hidden]) { justify-content: center; margin: 14px 0 0 }
 }
-#home-viewer { width: fit-content; max-width: 94vw; background: transparent; overflow: visible }
-#home-image { width: auto; height: auto; max-width: 92vw; max-height: 79dvh; object-fit: contain; margin: auto }
-#home-close { position: absolute; top: 10px; right: 10px; background: var(--paper); padding: 10px; border-radius: 50% }
-#home-controls:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 18px; color: white; margin-top: 8px }
-#home-controls button { padding: 10px }
+/* Full screen zoom. The toolbar sits outside the image so every edge stays visible. */
+#zoom-viewer {
+  position: fixed; inset: 0; margin: 0; max-height: none;
+  width: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: contain;
+  color: #fff; background: #141412;
+}
+#zoom-viewer::backdrop { background: #141412 }
+#zoom-stage {
+  position: absolute; inset: 8px 8px calc(58px + env(safe-area-inset-bottom));
+  overflow: hidden; touch-action: none; user-select: none;
+}
+#zoom-image { position: absolute; cursor: zoom-in; object-fit: contain; -webkit-user-drag: none }
+.magnified #zoom-image { cursor: zoom-out }
+.magnified #zoom-image:active { cursor: grabbing }
+#zoom-viewer button {
+  display: grid; place-items: center; min-width: 44px; height: 44px;
+  background: #1b1b19d9; border-radius: 50%; color: white;
+}
+#zoom-viewer button:focus-visible { outline-color: #ead2aa }
+#zoom-viewer button:disabled { opacity: .38; cursor: default }
+#zoom-viewer button:hover:not(:disabled) { background: #484842 }
+#zoom-close { position: absolute; right: 14px; top: max(14px, env(safe-area-inset-top)) }
+#zoom-previous, #zoom-next { position: absolute; top: 48%; transform: translateY(-50%) }
+#zoom-previous { left: 14px }
+#zoom-next { right: 14px }
+.zoom-tools {
+  display: flex; align-items: center; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: calc(7px + env(safe-area-inset-bottom)); gap: 3px;
+}
+#zoom-viewer #zoom-reset { border-radius: 20px; min-width: 72px; font-size: 15px; font-variant-numeric: tabular-nums }
+@media (max-width: 760px) {
+  #zoom-stage { left: 0; right: 0 }
+  #zoom-previous, #zoom-next { top: auto; transform: none; bottom: calc(7px + env(safe-area-inset-bottom)) }
+  #zoom-previous { left: 6px }
+  #zoom-next { right: 6px }
+}
 
 /* Artist and contact */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 10vw; padding-block: 6vw; background: #f1ece3 }
@@ -187,15 +229,19 @@ footer a { gap: 10px }
 
 /* Painting viewer */
 body:has(dialog[open]) { overflow: hidden }
-dialog { width: min(94vw, 1440px); max-width: none; max-height: 94dvh; padding: 0; border: none; color: inherit; background: var(--paper) }
+dialog { width: min(96vw, 1730px); max-width: none; max-height: 96dvh; padding: 0; border: none; color: inherit; background: var(--paper) }
 dialog::backdrop { background: #19160fd6 }
-.viewer { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(345px,1fr) }
+.viewer { display: grid; grid-template-columns: minmax(0, 1fr) clamp(345px, 30vw, 475px) }
 .full {
   background: #f1ede6; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  min-width: 0; gap: 18px; padding: clamp(22px, 3vw, 48px);
+  min-width: 0; gap: 10px; padding: 14px clamp(12px, 1.4vw, 24px) 10px;
 }
-.stage { height: min(65dvh, 810px); width: 100%; display: grid; place-items: center; grid-template: minmax(0,1fr) / minmax(0,1fr) }
+.stage { cursor: zoom-in; height: max(240px, 96dvh - 106px); width: 100%; display: grid; place-items: center; grid-template: minmax(0,1fr) / minmax(0,1fr) }
 #art { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 3px 12px #291b0f24 }
+.photo-tools { display: flex; align-items: center; justify-content: center; gap: 16px; max-width: 100% }
+#zoom-art { display: flex; align-items: center; gap: 6px; font-size: 15px; padding: 10px 12px; border-radius: 24px; background: var(--paper); cursor: zoom-in }
+#zoom-art:hover { background: white; box-shadow: 0 2px 6px #291b0f21 }
+#zoom-art .icon { width: 18px; height: 18px }
 #thumbnails:not([hidden]) { display: flex; gap: 12px; max-width: 100%; padding: 4px; overflow-x: auto }
 #thumbnails button { flex: none; padding: 3px; border: 1px solid transparent }
 #thumbnails button[aria-pressed=true] { border-color: var(--ink) }
@@ -203,7 +249,7 @@ dialog::backdrop { background: #19160fd6 }
 #thumbnails span { display: block; width: 54px; height: 54px }
 #thumbnails img { width: 100%; height: 100%; object-fit: contain }
 .detail-view { overflow: hidden }
-.stage.detail-view { width: min(100%, 65dvh, 810px); height: auto; aspect-ratio: 1 }
+.stage.detail-view { width: min(100%, max(240px, 96dvh - 106px)); height: auto; aspect-ratio: 1 }
 .detail-view #art, #thumbnails .detail-view img { object-fit: cover; width: 100%; height: 100%; transform: scale(1.65) }
 #share { margin-left: auto; padding: 10px 0; display: flex; align-items: center; gap: 6px; font-size: 14px }
 #share:hover span { text-decoration: underline; text-underline-offset: 4px }
@@ -216,7 +262,7 @@ dialog::backdrop { background: #19160fd6 }
 #facts, #position { color: var(--muted); font-size: 15px }
 .stepper { gap: 8px; margin-left: -10px }
 .stepper button, #close { padding: 11px }
-#close { position: absolute; right: 12px; top: 12px; border-radius: 50%; background: var(--paper) }
+#close { z-index: 1; position: absolute; right: 12px; top: 12px; border-radius: 50%; background: var(--paper) }
 #question { margin: 28px 0 20px; line-height: 1.65 }
 .details .button { gap: 12px; padding-inline: 18px; font-size: 15px }
 #copy { display: block; font-size: 14px; margin-top: 16px; padding-block: 6px; text-decoration: underline; text-underline-offset: 4px }
@@ -261,9 +307,10 @@ dialog::backdrop { background: #19160fd6 }
   .filters button { font-size: 14px }
   .about { grid-template-columns: 1fr; padding-block: 50px; gap: 48px }
   .viewer { display: block }
-  .full { padding: 52px 18px 12px; gap: 10px }
-  .stage { height: 41dvh }
-  .stage.detail-view { width: min(100%, 41dvh) }
+  #painting-viewer { width: 100vw; max-height: 100dvh }
+  .full { padding: 52px 10px 10px; gap: 8px }
+  .stage { height: min(135vw, 68dvh) }
+  .stage.detail-view { width: min(100%, 68dvh) }
   #thumbnails span { width: 42px; height: 42px }
   .stepper { gap: 2px; flex-wrap: wrap }
   .details { padding: 14px 24px 28px }

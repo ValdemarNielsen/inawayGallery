@@ -6,11 +6,12 @@
   <meta name="description" content="Inaway_Gallery. Håndmalede originaler i akryl. Se malerierne og kontakt mig på Instagram.">
   <title>Inaway_Gallery</title>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <link rel="preload" href="images/studio.webp" as="image">
-  <script defer src="gallery.js?v=6"></script>
-  <script defer src="text.js?v=6"></script>
-  <script defer src="main.js?v=6"></script>
+  <script defer src="gallery.js?v=7"></script>
+  <script defer src="text.js?v=7"></script>
+  <script defer src="zoom.js?v=7"></script>
+  <script defer src="main.js?v=7"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -23,6 +24,7 @@
     <symbol id="chain" viewBox="0 0 24 24">
       <path d="M10 14l4-4M7.5 10 5 12.5a4.6 4.6 0 0 0 6.5 6.5l2.5-2.5M10 7.5 12.5 5a4.6 4.6 0 0 1 6.5 6.5L16.5 14"/>
     </symbol>
+    <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6.5 10h7M10 6.5v7"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
   </svg>
 
@@ -67,9 +69,10 @@
         <a class="button" href="#gallery"><span data-text="browse"></span><svg class="icon"><use href="#arrow"/></svg></a>
       </div>
       <div class="room">
-        <button class="frame"><img id="featured" fetchpriority="high" alt="">
-          <span class="expand" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg></span>
-        </button>
+        <div class="frame">
+          <button id="open-featured"><img id="featured" fetchpriority="high" alt=""></button>
+          <button class="expand" data-label="enlarge"><svg class="icon"><use href="#expand"/></svg></button>
+        </div>
       </div>
     </section>
     <section id="gallery" class="wrap">
@@ -133,8 +136,11 @@
     <div class="viewer">
       <button id="close" data-label="close"><svg class="icon"><use href="#cross"/></svg></button>
       <div class="full">
-        <div class="stage"><img id="art" alt=""></div>
-        <div id="thumbnails" role="group" data-label="photos" hidden></div>
+        <button class="stage" data-label="enlarge"><img id="art" alt=""></button>
+        <div class="photo-tools">
+          <div id="thumbnails" role="group" data-label="photos" hidden></div>
+          <button id="zoom-art"><svg class="icon"><use href="#magnify"/></svg>Zoom</button>
+        </div>
       </div>
       <section class="details">
         <div class="stepper">
@@ -166,13 +172,19 @@
       </section>
     </div>
   </dialog>
-  <dialog id="home-viewer" aria-labelledby="homes-title">
-    <button id="home-close" data-label="close"><svg class="icon"><use href="#cross"/></svg></button>
-    <img id="home-image" alt="">
-    <div id="home-controls">
-      <button id="home-previous" data-label="prevPhoto"><svg class="icon left"><use href="#arrow"/></svg></button>
-      <span id="home-position" aria-live="polite"></span>
-      <button id="home-next" data-label="nextPhoto"><svg class="icon right"><use href="#arrow"/></svg></button>
+  <dialog id="zoom-viewer" data-label="enlarge">
+    <div id="zoom-stage">
+      <img id="zoom-image" alt="" draggable="false">
+    </div>
+    <button id="zoom-close" data-label="close" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+    <div class="zoom-tools">
+      <button id="zoom-less" data-label="zoomOut"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+      <button id="zoom-reset" data-label="fit"><span id="zoom-level" aria-live="polite"></span></button>
+      <button id="zoom-more" data-label="zoomIn"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+    </div>
+    <div id="zoom-navigation" hidden>
+      <button id="zoom-previous" data-label="prevPhoto"><svg class="icon left"><use href="#arrow"/></svg></button>
+      <button id="zoom-next" data-label="nextPhoto"><svg class="icon right"><use href="#arrow"/></svg></button>
     </div>
   </dialog>
 </body>
