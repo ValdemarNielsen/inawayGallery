@@ -91,42 +91,44 @@ function setLanguage(code) {
   renderHomes();
 }
 
+// Keep the customer feature and its enlarged view on the same photo.
 function renderHomes() {
-  const grid = $("#home-photos");
-  grid.replaceChildren();
   $("#homes").hidden = !customerPhotos.length;
   $('a[href="#homes"]').hidden = !customerPhotos.length;
-  customerPhotos.forEach((photo, i) => {
-    const button = document.createElement("button");
-    button.className = "photo";
-    const image = new Image();
-    image.loading = "lazy";
-    image.alt = photo[lang] || words.homes + " · " + (i + 1);
-    image.src = photo.image;
-    button.append(image, $(".frame .expand").cloneNode(true));
-    button.onclick = () => openHome(i);
-    grid.append(button);
-  });
+  $(".homes-pager").hidden = $("#home-controls").hidden = customerPhotos.length < 2;
+  if (customerPhotos.length) selectHome(homeIndex);
 }
 
-function openHome(i) {
+function selectHome(i) {
   homeIndex = (i + customerPhotos.length) % customerPhotos.length;
   const photo = customerPhotos[homeIndex];
-  $("#home-image").src = photo.image;
-  $("#home-image").alt = photo[lang] || words.homes;
-  $("#home-controls").hidden = customerPhotos.length < 2;
-  $("#home-position").textContent = (homeIndex + 1) + " / " + customerPhotos.length;
-  if (!homeViewer.open) homeViewer.showModal();
+  const preview = $("#customer-image");
+  preview.alt = photo[lang] || words.homes + " · " + (homeIndex + 1);
+  preview.src = photo.image;
+  $("#home-photo").setAttribute("aria-label", words.enlarge + " · " + preview.alt);
+  const position = (homeIndex + 1) + " / " + customerPhotos.length;
+  $("#home-position").textContent = $("#photo-count").textContent = position;
+  if (homeViewer.open) updateHomeImage();
 }
+
+function updateHomeImage() {
+  $("#home-image").src = $("#customer-image").src;
+  $("#home-image").alt = $("#customer-image").alt;
+}
+$("#home-photo").onclick = $("#enlarge-home").onclick = () => {
+  updateHomeImage();
+  homeViewer.showModal();
+};
 $("#home-close").onclick = () => homeViewer.close();
-$("#home-previous").onclick = () => openHome(homeIndex - 1);
-$("#home-next").onclick = () => openHome(homeIndex + 1);
+$("#photo-back").onclick = $("#home-previous").onclick = () => selectHome(homeIndex - 1);
+$("#photo-forward").onclick = $("#home-next").onclick = () => selectHome(homeIndex + 1);
 homeViewer.onclick = event => {
   if (event.target === homeViewer) homeViewer.close();
 };
-homeViewer.onkeydown = event => {
-  if (event.key === "ArrowLeft") openHome(homeIndex - 1);
-  if (event.key === "ArrowRight") openHome(homeIndex + 1);
+homeViewer.onkeydown = $("#homes").onkeydown = event => {
+  if (customerPhotos.length < 2) return;
+  if (event.key === "ArrowLeft") selectHome(homeIndex - 1);
+  if (event.key === "ArrowRight") selectHome(homeIndex + 1);
 };
 
 // Always show the whole painting first. Only the labelled detail view is magnified.

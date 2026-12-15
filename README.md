@@ -42,7 +42,7 @@ The optional `detail` field adds a magnified view of the existing photograph. Th
 
 The first entry reuses the main photograph of Natteblå. To show a wider room view later, update only the image path in that customer entry. The main painting stays unchanged.
 
-Upload the photos you have permission to publish to [images](images). Add their paths to `customerPhotos` at the top of [gallery.js](gallery.js). The **Hjemme hos jer** / **In your homes** section and navigation link appear automatically with the first photo. Leave the list empty to hide both.
+Upload the photos you have permission to publish to [images](images). Add their paths to `customerPhotos` at the top of [gallery.js](gallery.js). The **Hjemme hos jer** / **In your homes** section and navigation link appear automatically with the first photo. Leave the list empty to hide both. The first entry is shown on the homepage. Adding a second photo enables browsing arrows on the homepage and in the enlarged view.
 
 ```js
 customerPhotos: [

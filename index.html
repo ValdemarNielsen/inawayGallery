@@ -6,11 +6,11 @@
   <meta name="description" content="Inaway_Gallery. Håndmalede originaler i akryl. Se malerierne og kontakt mig på Instagram.">
   <title>Inaway_Gallery</title>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <link rel="preload" href="images/studio.webp" as="image">
-  <script defer src="gallery.js?v=5"></script>
-  <script defer src="text.js?v=5"></script>
-  <script defer src="main.js?v=5"></script>
+  <script defer src="gallery.js?v=6"></script>
+  <script defer src="text.js?v=6"></script>
+  <script defer src="main.js?v=6"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -85,9 +85,27 @@
       <div id="works"></div>
       <noscript>Aktivér JavaScript for at se galleriet. Please enable JavaScript to view the paintings.</noscript>
     </section>
-    <section class="wrap" id="homes" hidden>
-      <h2 id="homes-title" data-text="homes"></h2>
-      <div id="home-photos"></div>
+    <section id="homes" aria-labelledby="homes-title" hidden>
+      <div class="homes-layout">
+        <h2 id="homes-title"><span data-text="homesFirst"></span> <em data-text="homesLast"></em></h2>
+        <div class="homes-actions">
+          <button id="enlarge-home">
+            <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+            <span data-text="enlarge"></span>
+          </button>
+          <div class="homes-pager" hidden>
+            <button id="photo-back" data-label="prevPhoto"><svg class="icon left"><use href="#arrow"/></svg></button>
+            <span id="photo-count" aria-live="polite"></span>
+            <button id="photo-forward" data-label="nextPhoto"><svg class="icon right"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="homes-stage">
+          <button id="home-photo">
+            <img id="customer-image" loading="lazy" alt="">
+            <span class="expand" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg></span>
+          </button>
+        </div>
+      </div>
     </section>
     <section class="wrap about" id="about">
       <div>
