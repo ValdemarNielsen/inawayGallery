@@ -6,7 +6,7 @@
 // The titles below are descriptive working titles, based on the photos.
 const gallery = {
   // Only the public data-website-id from Umami Cloud. Leave empty to turn analytics off.
-  umamiWebsiteId: "",
+  umamiWebsiteId: "15454f57-d253-4991-8e2a-6101070ee8fd",
   instagram: "inaway_gallery",
   featured: "geometry",
   // Photos received from buyers. Add one image path per line, in quotes.
