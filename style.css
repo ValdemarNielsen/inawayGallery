@@ -98,10 +98,20 @@ h1 em { display: block; letter-spacing: -.048em }
 .filters button[aria-pressed=false] { color: var(--muted) }
 #works { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 0 var(--gap); grid-auto-rows: 1px; align-items: start }
 .card { display: block; text-align: left; width: 100% }
-.photo { display: block; background: #eee9e0; transition: box-shadow .4s ease }
+.photo { display: block; position: relative; background: #eee9e0; transition: box-shadow .25s ease }
 .photo img { width: 100%; height: auto; object-fit: contain }
+/* Let the frame and shadow indicate a click without moving the artwork. */
+.expand {
+  position: absolute; z-index: 1; bottom: 14px; right: 14px; width: 40px; height: 40px;
+  display: grid; place-items: center; border-radius: 50%; pointer-events: none;
+  background: #fffdf6f5; color: var(--ink); box-shadow: 0 2px 9px #24170e40;
+  opacity: 0; transition: opacity .2s ease;
+}
+.expand .icon { width: 19px; height: 19px; stroke-linejoin: round }
+.card:focus-visible .expand, .frame:focus-visible .expand { opacity: 1 }
 @media (hover: hover) and (pointer: fine) {
-  .card:hover .photo { box-shadow: 0 4px 16px #2c21151c }
+  .card:hover .photo { box-shadow: 0 10px 24px #291b1040, 0 3px 7px #291b1024 }
+  .card:hover .expand, .frame:hover .expand { opacity: 1 }
 }
 .caption { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; justify-content: space-between }
 .name { font: clamp(26px, 2.1vw, 42px)/1.1 var(--serif); letter-spacing: -.025em }
@@ -122,8 +132,24 @@ body:has(dialog[open]) { overflow: hidden }
 dialog { width: min(94vw, 1440px); max-width: none; max-height: 94dvh; padding: 0; border: none; color: inherit; background: var(--paper) }
 dialog::backdrop { background: #19160fd6 }
 .viewer { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(345px,1fr) }
-.full { grid-template-columns: minmax(0, 1fr); background: #f1ede6; display: grid; place-items: center; padding: clamp(25px, 3.6vw, 75px); min-height: min(72dvh, 640px) }
-.full img { display: block; max-width: 100%; max-height: 77dvh; object-fit: contain; box-shadow: 0 3px 12px #291b0f24 }
+.full {
+  background: #f1ede6; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 0; gap: 18px; padding: clamp(22px, 3vw, 48px);
+}
+.stage { height: min(65dvh, 810px); width: 100%; display: grid; place-items: center; grid-template: minmax(0,1fr) / minmax(0,1fr) }
+#art { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 3px 12px #291b0f24 }
+#thumbnails:not([hidden]) { display: flex; gap: 12px; max-width: 100%; padding: 4px; overflow-x: auto }
+#thumbnails button { flex: none; padding: 3px; border: 1px solid transparent }
+#thumbnails button[aria-pressed=true] { border-color: var(--ink) }
+#thumbnails button:hover { border-color: #9f907c }
+#thumbnails span { display: block; width: 54px; height: 54px }
+#thumbnails img { width: 100%; height: 100%; object-fit: contain }
+.detail-view { overflow: hidden }
+.stage.detail-view { width: min(100%, 65dvh, 810px); height: auto; aspect-ratio: 1 }
+.detail-view #art, #thumbnails .detail-view img { object-fit: cover; width: 100%; height: 100%; transform: scale(1.65) }
+#share { margin-left: auto; padding: 10px 0; display: flex; align-items: center; gap: 6px; font-size: 14px }
+#share:hover span { text-decoration: underline; text-underline-offset: 4px }
+#share-url { width: 100%; padding: 8px; border: 1px solid var(--line) }
 .details { align-self: center; padding: 60px clamp(28px, 3vw, 70px) }
 .details h2 { font-size: clamp(40px, 3.5vw, 64px); margin-block: 12px }
 #dimensions:not([hidden]) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 16px; margin-top: 16px }
@@ -170,8 +196,11 @@ dialog::backdrop { background: #19160fd6 }
   .filters button { font-size: 14px }
   .about { grid-template-columns: 1fr; padding-block: 50px; gap: 48px }
   .viewer { display: block }
-  .full { min-height: 0; padding: 54px 24px 24px }
-  .full img { max-height: 50dvh }
+  .full { padding: 52px 18px 12px; gap: 10px }
+  .stage { height: 41dvh }
+  .stage.detail-view { width: min(100%, 41dvh) }
+  #thumbnails span { width: 42px; height: 42px }
+  .stepper { gap: 2px; flex-wrap: wrap }
   .details { padding: 14px 24px 28px }
   .details h2 { margin: 0 0 8px; font-size: 36px }
   #question { margin: 14px 0 }

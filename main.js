@@ -51,7 +51,7 @@ function renderGallery() {
   selection.forEach((painting, i) => {
     const card = document.createElement("button");
     card.className = "card";
-    card.innerHTML = '<span class="photo"><img alt=""></span>' +
+    card.innerHTML = '<span class="photo"><img alt=""><span class="expand" aria-hidden="true"><svg class="icon"><use href="#expand"/></svg></span></span>' +
       '<span class="caption"><span class="name"></span><span class="meta"></span></span>';
     const img = card.querySelector("img");
     img.alt = description(painting);
@@ -81,11 +81,85 @@ function setLanguage(code) {
   renderGallery();
 }
 
-function openPainting(i) {
+// Always show the whole painting first. Only the labelled detail view is magnified.
+function renderPhotos(painting) {
+  const photos = [{ image: painting.image, label: words.original, alt: description(painting) }];
+  for (const item of painting.photos || []) {
+    const label = item[lang] || words.photo + " " + (photos.length + 1);
+    photos.push({ image: item.image || item, label, alt: label });
+  }
+  if (painting.detail) {
+    photos.push({ image: painting.image, label: words.detail, alt: words.detail + " · " + painting[lang], detail: painting.detail });
+  }
+  const strip = $("#thumbnails");
+  strip.replaceChildren();
+  strip.hidden = photos.length < 2;
+  function selectPhoto(i) {
+    const photo = photos[i];
+    const art = $("#art");
+    art.src = photo.image;
+    art.alt = photo.alt;
+    art.style.objectPosition = photo.detail || "center";
+    art.style.transformOrigin = photo.detail || "center";
+    $(".stage").classList.toggle("detail-view", Boolean(photo.detail));
+    [...strip.children].forEach((button, j) => button.setAttribute("aria-pressed", i === j));
+  }
+  if (!strip.hidden) {
+    photos.forEach((photo, i) => {
+      const button = document.createElement("button");
+      button.title = photo.label;
+      button.setAttribute("aria-label", photo.label);
+      const thumb = new Image();
+      thumb.src = photo.image;
+      thumb.alt = "";
+      const preview = document.createElement("span");
+      if (photo.detail) {
+        preview.className = "detail-view";
+        thumb.style.objectPosition = photo.detail;
+        thumb.style.transformOrigin = photo.detail;
+      }
+      preview.append(thumb);
+      button.append(preview);
+      button.onclick = () => selectPhoto(i);
+      strip.append(button);
+    });
+  }
+  selectPhoto(0);
+}
+
+function paintingURL(painting) {
+  const url = new URL(location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("painting", painting.id);
+  url.searchParams.set("lang", lang);
+  return url.href;
+}
+
+function showById(id, fromHistory = false) {
+  const painting = gallery.paintings.find(p => p.id === id);
+  if (!painting) return;
+  if (!selection.includes(painting)) {
+    filter = "all";
+    renderGallery();
+  }
+  openPainting(selection.indexOf(painting), fromHistory);
+}
+
+function openPainting(i, fromHistory = false) {
   index = (i + selection.length) % selection.length;
   const painting = selection[index];
-  $("#art").src = painting.image;
-  $("#art").alt = description(painting);
+  renderPhotos(painting);
+  const url = paintingURL(painting);
+  if (!fromHistory && location.protocol !== "file:") {
+    // One history entry for the viewer, even after browsing several paintings.
+    if (dialog.open) history.replaceState({ viewer: true }, "", url);
+    else history.pushState({ viewer: true }, "", url);
+  }
+  document.title = painting[lang] + " | Inaway_Gallery";
+  $("#share-url").value = url;
+  $("#share-url").hidden = true;
+  $("#share span").textContent = words.share;
   $("#painting-title").textContent = painting[lang];
   $("#position").textContent = (index + 1) + " / " + selection.length;
   $("#facts").textContent = details(painting);
@@ -115,14 +189,37 @@ $("#copy").addEventListener("click", async () => {
   }
 });
 
+$("#share").onclick = async () => {
+  const field = $("#share-url");
+  const url = field.value;
+  try {
+    await navigator.clipboard.writeText(url);
+    if (field.value === url) $("#share span").textContent = words.shared;
+  } catch {
+    if (field.value !== url) return;
+    field.hidden = false;
+    field.select();
+  }
+};
+
 $("#close").onclick = () => dialog.close();
+dialog.addEventListener("close", () => {
+  if (dialog.open) return;
+  document.title = "Inaway_Gallery | " + words.title + " " + words.emphasis;
+  if (history.state?.viewer) history.back();
+});
+window.addEventListener("popstate", () => {
+  const id = new URLSearchParams(location.search).get("painting");
+  if (id) showById(id, true);
+  else if (dialog.open) dialog.close();
+});
 $("#previous").onclick = () => openPainting(index - 1);
 $("#next").onclick = () => openPainting(index + 1);
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener("keydown", event => {
-  if (event.target === $("#message")) return;
+  if (event.target.matches("input, textarea")) return;
   if (event.key === "ArrowLeft") openPainting(index - 1);
   if (event.key === "ArrowRight") openPainting(index + 1);
 });
@@ -157,15 +254,19 @@ for (const link of all("[data-instagram]")) link.href = instagram;
 $("#username").textContent = "@" + gallery.instagram;
 if (featured.pixels) $("#featured").style.aspectRatio = "auto " + featured.pixels.join(" / ");
 $("#featured").src = featured.image;
-$(".frame").onclick = () => {
-  if (!selection.includes(featured)) {
-    filter = "all";
-    renderGallery();
-  }
-  openPainting(selection.indexOf(featured));
-};
+$(".frame").onclick = () => showById(featured.id);
 
-let initial = new URLSearchParams(location.search).get("lang");
+const initialURL = new URL(location.href);
+let initial = initialURL.searchParams.get("lang");
 try { initial ||= localStorage.getItem("inawayLanguage"); } catch {}
 setLanguage(initial);
+const linkedPainting = initialURL.searchParams.get("painting");
+if (linkedPainting) {
+  // A visitor following a shared link can close the viewer and keep exploring.
+  if (location.protocol !== "file:" && !history.state?.viewer) {
+    initialURL.searchParams.delete("painting");
+    history.replaceState(null, "", initialURL);
+  }
+  showById(linkedPainting, Boolean(history.state?.viewer));
+}
 window.addEventListener("resize", layout);

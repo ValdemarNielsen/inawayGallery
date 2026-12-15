@@ -2,6 +2,8 @@
 const translations = {
   da: {
     gallery: "Galleri", about: "Om mig", contact: "Kontakt", home: "Til forsiden",
+    photo: "Billede", photos: "Billeder af maleriet", original: "Hele maleriet", detail: "Udsnit",
+    share: "Kopiér link", shared: "Link kopieret", manualLink: "Markér og kopiér linket",
     title: "Håndmalede", emphasis: "originaler", browse: "Se malerier",
     all: "Alle", abstract: "Abstrakte", figure: "Figurative", filter: "Filtrér malerier",
     intro: "Her har jeg samlet nogle af mine malerier. Jeg maler med akryl og skifter mellem abstrakte motiver og mennesker. Nogle gange bliver det til et ansigt, andre gange til farver og streger, der får lov at stå alene.",
@@ -17,6 +19,8 @@ const translations = {
   },
   en: {
     gallery: "Gallery", about: "About me", contact: "Contact", home: "Home",
+    photo: "Photo", photos: "Photos of the painting", original: "Full painting", detail: "Detail",
+    share: "Copy link", shared: "Link copied", manualLink: "Select and copy the link",
     title: "Hand painted", emphasis: "originals", browse: "View paintings",
     all: "All", abstract: "Abstract", figure: "Figurative", filter: "Filter paintings",
     intro: "Here are some of my paintings. I work in acrylics, moving between abstract pieces and portraits. Sometimes a face takes shape. Other times I let the colours and lines speak for themselves.",

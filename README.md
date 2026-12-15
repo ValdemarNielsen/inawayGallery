@@ -30,6 +30,18 @@ Each painting has its own `size` field in [gallery.js](gallery.js). Replace `siz
 
 Omit `status` for unconfirmed availability. Set it to `"available"` to show that the work is for sale, or `"sold"` to remove the enquiry controls and mark the work sold. Visitors can copy an enquiry and paste it into Instagram. Messages, prices and payment are handled privately.
 
+## Add photos of the same painting
+
+Upload the extra files to [images](images). In [gallery.js](gallery.js), find the painting and replace its empty `photos: []` with `photos: ["images/edge.jpg", "images/frame.jpg"]`, using your own filenames. Keep the comma following the list. The original photograph always opens first. Thumbnails follow the order of the list.
+
+For a more descriptive thumbnail, you can replace a filename in the list with an object such as `{ image: "images/edge.jpg", da: "Lærredets kant", en: "Canvas edge" }`.
+
+The optional `detail` field adds a magnified view of the existing photograph. The two percentages set its horizontal and vertical focal point. Remove the field to omit the detail view. If there are no other views, the thumbnail row disappears automatically.
+
+## Share a painting
+
+Open the painting on the public site and select **Copy link** or **Kopiér link**. The link opens that painting in the current language, for example [Geometri](https://valdemarnielsen.github.io/inawayGallery/?painting=geometry&lang=da). Keep the painting's `id` unchanged when updating its name or moving it in the gallery so existing links continue to work.
+
 ## Other changes
 
 * Set `featured` in [gallery.js](gallery.js) to the id of the painting you want on the wall. A landscape image close to 7:5 fits well. The frame is a visual mockup and does not indicate the painting's real size. The room background is generated. The photo of the painting is separate.
