@@ -36,6 +36,8 @@ function details(painting) {
 function layout() {
   const style = getComputedStyle(works);
   const columns = Number(style.getPropertyValue("--columns"));
+  // The phone layout stacks paintings in normal document order.
+  if (columns === 1) return;
   const gap = Math.max(34, parseFloat(style.columnGap) * 1.3);
   const heights = Array(columns).fill(0);
   const cards = [...works.children];
@@ -155,7 +157,7 @@ function renderPhotos(painting) {
     art.src = photo.image;
     art.alt = photo.alt;
     const focus = photo.detail?.split(" ").map(value => parseFloat(value) / 100);
-    $(".stage").onclick = () => zoom.open(art, { focus });
+    $("#open-full").onclick = () => zoom.open(art, { focus });
     $("#zoom-art").onclick = () => zoom.open(art, { focus, magnify: true });
     art.style.objectPosition = photo.detail || "center";
     art.style.transformOrigin = photo.detail || "center";
@@ -266,12 +268,14 @@ dialog.addEventListener("close", () => {
   document.title = "Inaway_Gallery | " + words.title + " " + words.emphasis;
   if (history.state?.viewer) history.back();
 });
-window.addEventListener("popstate", () => {
-  zoom.close();
+function syncViewers() {
   const id = new URLSearchParams(location.search).get("painting");
-  if (id) showById(id, true);
-  else if (dialog.open) dialog.close();
-});
+  // Returning from zoom keeps the chosen thumbnail and scroll position intact.
+  if (id && (!dialog.open || selection[index]?.id !== id)) showById(id, true);
+  if (!id && dialog.open) dialog.close();
+  zoom.syncHistory(history.state?.zoomPhoto, selectHome);
+}
+window.addEventListener("popstate", syncViewers);
 $("#previous").onclick = () => openPainting(index - 1);
 $("#next").onclick = () => openPainting(index + 1);
 dialog.addEventListener("click", event => {
@@ -329,6 +333,7 @@ if (linkedPainting) {
   }
   showById(linkedPainting, Boolean(history.state?.viewer));
 }
+if (history.state?.zoomPhoto) zoom.syncHistory(history.state.zoomPhoto, selectHome);
 // Ignore height changes when a phone's address bar appears or disappears.
 let pageWidth = window.innerWidth;
 window.addEventListener("resize", () => {

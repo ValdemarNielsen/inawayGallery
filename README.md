@@ -55,7 +55,7 @@ A plain filename adds a standalone photo. The optional `painting` ID also adds t
 
 ## View and zoom
 
-Select a painting to see its information. The square icon opens the full photo directly. In the painting details, **Zoom** opens a closer view. Click or tap the enlarged photo to switch between the full picture and a close view. Move the pointer or drag on a phone to explore the details. Select the percentage to fit the whole photo again.
+Select a painting to see its information. On a phone, scroll through the details and use **Zoom** for a closer view. Close zoom to return to the same painting. On a computer, the square icon also opens the full photo directly. Click or tap the enlarged photo to switch between the full picture and a close view. Move the pointer or drag on a phone to explore the details. Select the percentage to fit the whole photo again.
 
 The viewer in [zoom.js](zoom.js) also handles customer photographs. For the clearest close views, upload the largest sharp photo you have.
 

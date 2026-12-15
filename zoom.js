@@ -63,19 +63,38 @@ const zoom = (() => {
     onChange?.(current);
   }
 
-  function open(source, options = {}) {
+  // Keep the full photo one Back gesture away from the underlying page or details.
+  function open(source, options = {}, fromHistory = false) {
     photos = options.images || [{ src: source.src, alt: source.alt }];
     onChange = options.onChange;
     view.querySelector("#zoom-navigation").hidden = photos.length < 2;
     for (const button of view.querySelectorAll("button")) button.title = button.getAttribute("aria-label");
     view.showModal();
     show(options.index || 0, options.focus, options.magnify);
+    if (!fromHistory && location.protocol !== "file:") {
+      const zoomPhoto = {
+        images: photos, index: current, focus: options.focus, magnify: options.magnify,
+        customer: Boolean(onChange)
+      };
+      history.pushState({ ...history.state, zoomPhoto }, "");
+    }
   }
 
   function close() {
-    if (view.open) view.close();
+    if (!view.open) return;
+    view.close();
+    if (history.state?.zoomPhoto) history.back();
   }
 
+  function syncHistory(entry, selectHome) {
+    if (view.open) view.close();
+    if (entry) open(null, { ...entry, onChange: entry.customer ? selectHome : null }, true);
+  }
+
+  view.oncancel = event => {
+    event.preventDefault();
+    close();
+  };
   image.onload = draw;
   new ResizeObserver(draw).observe(stage);
   view.querySelector("#zoom-close").onclick = close;
@@ -92,14 +111,15 @@ const zoom = (() => {
     drag = { startX: event.clientX, startY: event.clientY, x, y, moved: false, hit: event.target === image };
   };
   stage.onpointermove = event => {
-    if (!event.isPrimary || scale === 1) return;
+    if (!event.isPrimary) return;
     if (drag) {
       const dx = event.clientX - drag.startX;
       const dy = event.clientY - drag.startY;
       if (Math.hypot(dx, dy) > 5) drag.moved = true;
+      if (scale === 1) return;
       if (overflowX) x = clamp(drag.x - dx / overflowX);
       if (overflowY) y = clamp(drag.y - dy / overflowY);
-    } else if (event.pointerType === "mouse") {
+    } else if (scale > 1 && event.pointerType === "mouse") {
       const rect = stage.getBoundingClientRect();
       x = clamp((event.clientX - rect.left) / width);
       y = clamp((event.clientY - rect.top) / height);
@@ -132,5 +152,5 @@ const zoom = (() => {
     event.preventDefault();
     position();
   };
-  return { open, close };
+  return { open, syncHistory };
 })();

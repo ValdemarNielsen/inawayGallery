@@ -6,12 +6,12 @@
   <meta name="description" content="Inaway_Gallery. Håndmalede originaler i akryl. Se malerierne og kontakt mig på Instagram.">
   <title>Inaway_Gallery</title>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="preload" href="images/studio.webp" as="image">
-  <script defer src="gallery.js?v=7"></script>
-  <script defer src="text.js?v=7"></script>
-  <script defer src="zoom.js?v=7"></script>
-  <script defer src="main.js?v=7"></script>
+  <script defer src="gallery.js?v=8"></script>
+  <script defer src="text.js?v=8"></script>
+  <script defer src="zoom.js?v=8"></script>
+  <script defer src="main.js?v=8"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -134,9 +134,11 @@
 
   <dialog id="painting-viewer" aria-labelledby="painting-title">
     <div class="viewer">
-      <button id="close" data-label="close"><svg class="icon"><use href="#cross"/></svg></button>
       <div class="full">
-        <button class="stage" data-label="enlarge"><img id="art" alt=""></button>
+        <div class="stage">
+          <img id="art" alt="">
+          <button id="open-full" data-label="enlarge"></button>
+        </div>
         <div class="photo-tools">
           <div id="thumbnails" role="group" data-label="photos" hidden></div>
           <button id="zoom-art"><svg class="icon"><use href="#magnify"/></svg>Zoom</button>
@@ -144,6 +146,7 @@
       </div>
       <section class="details">
         <div class="stepper">
+          <button id="close" data-label="close" autofocus><svg class="icon"><use href="#cross"/></svg></button>
           <button id="previous" data-label="previous"><svg class="icon left"><use href="#arrow"/></svg></button>
           <span id="position"></span>
           <button id="next" data-label="next"><svg class="icon right"><use href="#arrow"/></svg></button>
@@ -176,7 +179,7 @@
     <div id="zoom-stage">
       <img id="zoom-image" alt="" draggable="false">
     </div>
-    <button id="zoom-close" data-label="close" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+    <button id="zoom-close" data-label="close" autofocus><span data-text="close"></span><svg class="icon"><use href="#cross"/></svg></button>
     <div class="zoom-tools">
       <button id="zoom-less" data-label="zoomOut"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
       <button id="zoom-reset" data-label="fit"><span id="zoom-level" aria-live="polite"></span></button>
