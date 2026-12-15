@@ -1,47 +1,129 @@
-<!DOCTYPE html>
-
-<html lang="en-US">
-
+<!doctype html>
+<html lang="da">
 <head>
-    <link href="style.css" rel="stylesheet"/>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width"/>
-    <title>Inaway Gallery</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inaway_Gallery. Håndmalede originaler i akryl. Se malerierne og kontakt mig på Instagram.">
+  <title>Inaway_Gallery</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="images/studio.webp" as="image">
+  <script defer src="gallery.js"></script>
+  <script defer src="text.js"></script>
+  <script defer src="main.js"></script>
 </head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ig" viewBox="0 0 24 24">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+      <circle cx="12" cy="12" r="4.45"/><circle cx="17.7" cy="6.4" r="1.25" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+  </svg>
 
-<body>
-<div id="bg">
-<script>
-    document.getElementById("pictureName").innerHTML = pictureName
-</script>
-<h1>Inaway Galleries</h1>
-
-<div class="middleArea">
-    <button class="buttonPrev" onclick="pictureChangerPrev()"> Previous</button>
-    <div class="picturebox" >
-
-        <img src="src/assets/pictures/geometry.jpg" alt="First painting"/>
-
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="images/signature.svg" alt="Inaway_Gallery"></a>
+    <nav id="navigation">
+      <a href="#gallery" data-text="gallery"></a>
+      <a href="#about" data-text="about"></a>
+      <a href="#contact" data-text="contact"></a>
+    </nav>
+    <div class="tools">
+      <a class="social" data-instagram target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg class="icon"><use href="#ig"/></svg>
+      </a>
+      <div class="flags">
+        <button data-lang="da" lang="da" title="Dansk" aria-label="Dansk">
+          <svg viewBox="0 0 30 20" aria-hidden="true">
+            <path fill="#c8102e" d="M0 0h30v20H0z"/><path stroke="white" stroke-width="3" d="M0 10h30M10 0v20"/>
+          </svg>
+        </button>
+        <button data-lang="en" lang="en" title="English" aria-label="English">
+          <svg viewBox="0 0 60 40" aria-hidden="true">
+            <path fill="#153467" d="M0 0h60v40H0z"/>
+            <path stroke="white" stroke-width="8" d="M0 0l60 40M0 40 60 0"/>
+            <path stroke="#c8102e" stroke-width="3.1" d="M-1 1l30 20m2-2L61 39M1 41l30-20M29 19 59-1"/>
+            <path stroke="white" stroke-width="13" d="M0 20h60M30 0v40"/>
+            <path stroke="#c8102e" stroke-width="7.5" d="M0 20h60M30 0v40"/>
+          </svg>
+        </button>
+      </div>
+      <button class="menu" aria-expanded="false" aria-controls="navigation" data-label="menu">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M1 18h22"/></svg>
+      </button>
     </div>
+  </header>
 
-    <button class="buttonNext" onclick="pictureChangerNext()">Next</button>
-</div>
+  <main>
+    <section class="hero">
+      <div class="welcome">
+        <h1><span data-text="title"></span><em data-text="emphasis"></em></h1>
+        <a class="button" href="#gallery"><span data-text="browse"></span><svg class="icon"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="room">
+        <button class="frame"><img id="featured" fetchpriority="high" alt=""></button>
+      </div>
+    </section>
+    <section id="gallery" class="wrap">
+      <div class="gallery-head">
+        <h2 data-text="gallery"></h2>
+        <div class="filters" role="group" data-label="filter">
+          <button data-filter="all" data-text="all"></button>
+          <button data-filter="abstract" data-text="abstract"></button>
+          <button data-filter="figure" data-text="figure"></button>
+        </div>
+      </div>
+      <div id="count" aria-live="polite" class="sr"></div>
+      <div id="works"></div>
+      <noscript>Aktivér JavaScript for at se galleriet. Please enable JavaScript to view the paintings.</noscript>
+    </section>
+    <section class="wrap about" id="about">
+      <div>
+        <h2 data-text="about"></h2>
+        <p data-text="intro"></p>
+        <img src="images/signature.svg" alt="Inaway_Gallery" class="signature">
+      </div>
+      <div id="contact">
+        <h2 data-text="contactTitle"></h2>
+        <p data-text="contactText"></p>
+        <a class="handle" data-instagram target="_blank" rel="noopener noreferrer">
+          <svg class="icon"><use href="#ig"/></svg>
+          <span id="username"></span><svg class="icon out"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
 
-<div class="textLocateCenter">
-    <p> Titel: Undefined</p>
-</div>
+  <footer class="wrap">
+    <span>© Inaway_Gallery</span>
+    <a href="#top"><span data-text="top"></span><svg class="icon up"><use href="#arrow"/></svg></a>
+  </footer>
 
-<ul>
-    <li>Acrylic painting</li>
-    <li>All dimensions can be found upon request</li>
-    <li>Up for bidding</li>
-</ul>
-
-<p> <a href="https://l.messenger.com/l.php?u=https%3A%2F%2Finstagram.com%2Finaway_gallery%3Figshid%3DYmMyMTA2M2Y%253D&h=AT0QW7gVludiMOQsqjkJ3_xpENCX_aIzCohuqTPEI1eHsawRUc5q_eSisd5_qjXV4Rq6lv6Dn6mK-SkyxCVo4dFrsDwlXVhujRJjTycrLjZSqZGSUCfLkjdl829n2FAKhsOOhA" onclick="window.open(this.href); return false;">Click here for instagram! </a> </p>
-<p> Mail: v.nielsen@live.dk </p>
-<p> phone: +45 60802508 </p>
-
-<script src="main.js"></script>
-</div>
+  <dialog aria-labelledby="painting-title">
+    <div class="viewer">
+      <button id="close" data-label="close"><svg class="icon"><use href="#cross"/></svg></button>
+      <div class="full"><img id="art" alt=""></div>
+      <section class="details">
+        <div class="stepper">
+          <button id="previous" data-label="previous"><svg class="icon left"><use href="#arrow"/></svg></button>
+          <span id="position"></span>
+          <button id="next" data-label="next"><svg class="icon right"><use href="#arrow"/></svg></button>
+        </div>
+        <div aria-live="polite">
+          <h2 id="painting-title"></h2>
+          <div id="facts"></div>
+        </div>
+        <div id="inquiry">
+          <p id="question"></p>
+          <a data-instagram class="button" target="_blank" rel="noopener noreferrer">
+            <svg class="icon"><use href="#ig"/></svg><span data-text="instagram"></span>
+          </a>
+          <button id="copy" aria-live="polite" data-text="copy"></button>
+          <textarea hidden id="message" rows="5" readonly data-label="manual"></textarea>
+        </div>
+      </section>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -1,0 +1,39 @@
+# Inaway_Gallery
+
+[Open in Danish](https://valdemarnielsen.github.io/inawayGallery/?lang=da) · [Open in English](https://valdemarnielsen.github.io/inawayGallery/?lang=en) · [Instagram](https://www.instagram.com/inaway_gallery/)
+
+The gallery uses plain HTML, CSS and JavaScript. Open `index.html` in a browser to preview a downloaded copy. No installation or build is needed. GitHub Pages publishes changes committed to the root of `main`.
+
+## Add a painting
+
+1. Open [images](images) and choose **Add file** then **Upload files**. Upload a JPG or WebP photo. A simple file name such as `morning.jpg` works well. Check the spelling and capital letters.
+2. Open [gallery.js](gallery.js), select the pencil and paste the example below immediately after `paintings: [`. Keep the comma after the closing brace. Change the example values.
+3. Commit the change. Open the website after GitHub Pages finishes publishing and try both flags.
+
+```js
+{
+  id: "morning",
+  image: "images/morning.jpg",
+  category: "abstract",
+  da: "Morgen",
+  en: "Morning",
+  altDa: "Lyseblå og gyldne penselstrøg over en mørk horisont.",
+  altEn: "Pale blue and golden strokes above a dark horizon.",
+  size: "80 × 60",
+  status: "available"
+},
+```
+
+Give each painting a unique id. Set category to `abstract` or `figure`. The order of the entries controls the browsing order. The gallery keeps each photograph's proportions. The first 14 photos are in [the original folder](src/assets/pictures). Their titles are working descriptions from the photographs.
+
+Size means width × height in centimetres. Omit `size` if unknown. The optional `pixels` field reserves space while a photo loads. Omit it or update it when replacing a photo. To override the default acrylic label, include a field such as `medium: { da: "Olie", en: "Oil" },`.
+
+Omit `status` for unconfirmed availability. Set it to `"available"` to show that the work is for sale, or `"sold"` to remove the enquiry controls and mark the work sold. Visitors can copy an enquiry and paste it into Instagram. Messages, prices and payment are handled privately.
+
+## Other changes
+
+* Set `featured` in [gallery.js](gallery.js) to the id of the painting you want on the wall. A landscape image close to 7:5 fits well. The frame is a visual mockup and does not indicate the painting's real size. The room background is generated. The photo of the painting is separate.
+* Change `instagram` in the same file to update all contact links. Use the account name without @.
+* Edit the Danish and English artist introduction, contact text and labels in [text.js](text.js). The flag buttons remember the last selection. A link ending in `?lang=da` or `?lang=en` opens that language directly.
+* [style.css](style.css) controls spacing, colours, typography and screen sizes. [index.html](index.html) contains the page structure. [main.js](main.js) handles interactions and layout. The signature is in [images/signature.svg](images/signature.svg).
+* The local fonts are Cormorant Garamond and DM Sans. Their licences are in [fonts](fonts).
