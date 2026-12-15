@@ -19,7 +19,6 @@ function description(painting) {
 function details(painting) {
   return [
     painting.medium?.[lang] || words.medium,
-    painting.size && painting.size + " cm",
     words[painting.status]
   ].filter(Boolean).join(" · ");
 }
@@ -90,6 +89,9 @@ function openPainting(i) {
   $("#painting-title").textContent = painting[lang];
   $("#position").textContent = (index + 1) + " / " + selection.length;
   $("#facts").textContent = details(painting);
+  const size = painting.size?.trim().replace(/\s*cm$/i, "").replace(/\s*[x×]\s*/i, " × ");
+  $("#dimensions").hidden = !size;
+  $("#size").textContent = size ? size + " cm" : "";
   $("#inquiry").hidden = painting.status === "sold";
   $("#question").textContent = painting.status === "available" ? words.askAvailable : words.ask;
   $("#copy").textContent = words.copy;

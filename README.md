@@ -26,7 +26,7 @@ The gallery uses plain HTML, CSS and JavaScript. Open `index.html` in a browser 
 
 Give each painting a unique id. Set category to `abstract` or `figure`. The order of the entries controls the browsing order. The gallery keeps each photograph's proportions. The first 14 photos are in [the original folder](src/assets/pictures). Their titles are working descriptions from the photographs.
 
-Size means width × height in centimetres. Omit `size` if unknown. The optional `pixels` field reserves space while a photo loads. Omit it or update it when replacing a photo. To override the default acrylic label, include a field such as `medium: { da: "Olie", en: "Oil" },`.
+Each painting has its own `size` field in [gallery.js](gallery.js). Replace `size: ""` with `size: "80 × 60"` for a painting 80 cm wide and 60 cm tall. You can also type `80 x 60`. The detail view adds cm automatically and labels the order in both languages. Leave the field empty to hide the size row. The optional `pixels` field reserves space while a photo loads. Omit it or update it when replacing a photo. To override the default acrylic label, include a field such as `medium: { da: "Olie", en: "Oil" },`.
 
 Omit `status` for unconfirmed availability. Set it to `"available"` to show that the work is for sale, or `"sold"` to remove the enquiry controls and mark the work sold. Visitors can copy an enquiry and paste it into Instagram. Messages, prices and payment are handled privately.
 
