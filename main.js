@@ -137,6 +137,7 @@ function renderPhotos(painting) {
     photos.push({ image: item.image || item, label, alt: label });
   }
   for (const item of customerPhotos.filter(p => p.painting === painting.id)) {
+    if (photos.some(photo => photo.image === item.image)) continue;
     photos.push({ image: item.image, label: words.homes, alt: item[lang] || words.homes });
   }
   if (painting.detail) {

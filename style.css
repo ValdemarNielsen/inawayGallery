@@ -122,7 +122,11 @@ h1 em { display: block; letter-spacing: -.048em }
 #homes h2 { border-top: 1px solid var(--line); padding-top: clamp(36px, 4vw, 80px); margin-bottom: 32px }
 #home-photos { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: var(--gap); align-items: center }
 #home-photos img { aspect-ratio: auto 4 / 3 }
-#home-photos .photo:only-child { grid-column: 1 / -1; width: min(100%, 820px); justify-self: center }
+#home-photos .photo:only-child { grid-column: 1 / -1; width: fit-content; max-width: 100%; justify-self: center }
+#home-photos .photo:only-child img { width: auto; max-width: min(100%, 940px); max-height: 65dvh; aspect-ratio: auto }
+@media (min-width: 561px) {
+  #home-photos:has(:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
 #home-viewer { width: fit-content; max-width: 94vw; background: transparent; overflow: visible }
 #home-image { width: auto; height: auto; max-width: 92vw; max-height: 79dvh; object-fit: contain; margin: auto }
 #home-close { position: absolute; top: 10px; right: 10px; background: var(--paper); padding: 10px; border-radius: 50% }

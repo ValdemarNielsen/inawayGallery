@@ -10,6 +10,7 @@ const gallery = {
   // Photos received from buyers. Add one image path per line, in quotes.
   // Optional: link a photo to a sold painting by its id (see README).
   customerPhotos: [
+    { image: "src/assets/pictures/valdesbillede.jpg", painting: "night", da: "Natteblå", en: "Midnight blue" }
   ],
   // Add extra photographs to photos, for example ["images/side.jpg", "images/back.jpg"].
   // detail is an optional focal point for a closer look at the main photo.
@@ -50,7 +51,7 @@ const gallery = {
       altEn: "Two turquoise figures standing close together against red and gold."
     },
     {
-      id: "night", image: "src/assets/pictures/valdesbillede.jpg", pixels: [1063, 1377], category: "abstract",
+      id: "night", status: "sold", image: "src/assets/pictures/valdesbillede.jpg", pixels: [1063, 1377], category: "abstract",
       size: "", photos: [], detail: "53% 55%",
       da: "Natteblå", en: "Midnight blue",
       altDa: "Mørkeblå cirkelstrøg og små firkanter i guld.",
