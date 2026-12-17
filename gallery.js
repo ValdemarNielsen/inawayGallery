@@ -10,10 +10,10 @@ const gallery = {
   umamiWebsiteId: "15454f57-d253-4991-8e2a-6101070ee8fd",
   instagram: "inaway_gallery",
   featured: "geometry",
-  // Photos received from buyers. Add one image path per line, in quotes.
-  // Optional: link a photo to a sold painting by its id (see README).
+  // Kundebilleder / Customer photos appears once you add the first room photo.
+  // Upload it to images/, change the filename below and remove the two slashes.
   customerPhotos: [
-    { image: "src/assets/pictures/valdesbillede.jpg", painting: "night", da: "Natteblå", en: "Midnight blue" }
+    // { image: "images/night-room.jpg", painting: "night", da: "Natteblå i stuen", en: "Midnight blue in a living room" },
   ],
   // Add extra photographs to photos, for example ["images/side.jpg", "images/back.jpg"].
   // detail is an optional focal point for a closer look at the main photo.

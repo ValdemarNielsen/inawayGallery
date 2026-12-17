@@ -152,8 +152,7 @@ button.expand:focus-visible { pointer-events: auto }
   margin: auto;
   padding: clamp(54px, 5.4vw, 104px) 9vw clamp(54px, 5.4vw, 104px) 12vw;
 }
-#homes-title { grid-row: 2; align-self: end; font: clamp(72px, 7.3vw, 146px)/.93 var(--serif); letter-spacing: -.05em }
-#homes-title em { display: block; color: #ead2aa }
+#homes-title { grid-row: 2; align-self: end; color: #ead2aa; font: italic min(4.5vw, 84px)/1.05 var(--serif); letter-spacing: -.035em }
 .homes-actions { grid-row: 3; align-self: start; margin-top: clamp(32px, 3.2vw, 62px) }
 #enlarge-home {
   display: inline-flex; gap: 12px; align-items: center; padding: 8px 0;
@@ -181,8 +180,7 @@ button.expand:focus-visible { pointer-events: auto }
 #photo-count { font-size: 15px; font-variant-numeric: tabular-nums }
 @media (max-width: 760px) {
   .homes-layout { display: flex; flex-direction: column; padding: 46px var(--gutter) 40px }
-  #homes-title { align-self: center; text-align: center; font-size: clamp(40px, 11vw, 68px) }
-  #homes-title em { display: inline }
+  #homes-title { align-self: center; text-align: center; font-size: min(11vw, 68px) }
   .homes-stage { width: 100%; height: auto; margin-top: 30px }
   /* Phone browser bars change the visible height as visitors scroll. */
   #customer-image { max-height: min(105vw, 440px); border-width: 7px }

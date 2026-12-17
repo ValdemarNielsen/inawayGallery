@@ -41,9 +41,9 @@ The optional `detail` field adds a magnified view of the existing photograph. Th
 
 ## Customer photographs
 
-The first entry reuses the main photograph of Natteblå. To show a wider room view later, update only the image path in that customer entry. The main painting stays unchanged.
+For a room photo of Natteblå, upload the photo to [images](images), replace the example filename under `customerPhotos` in [gallery.js](gallery.js) and remove the two slashes at the start of the example line. The original painting and its sold label stay in the gallery.
 
-Upload the photos you have permission to publish to [images](images). Add their paths to `customerPhotos` at the top of [gallery.js](gallery.js). The **Hjemme hos jer** / **In your homes** section and navigation link appear automatically with the first photo. Leave the list empty to hide both. The first entry is shown on the homepage. Adding a second photo enables browsing arrows on the homepage and in the enlarged view.
+Upload the photos you have permission to publish to [images](images). Add their paths to `customerPhotos` at the top of [gallery.js](gallery.js). The **Kundebilleder** / **Customer photos** section and navigation link appear automatically with the first photo. Leave the list empty to hide both. The first entry is shown on the homepage. Adding a second photo enables browsing arrows on the homepage and in the enlarged view.
 
 ```js
 customerPhotos: [
@@ -70,7 +70,7 @@ Open the painting on the public site and select **Copy link** or **Kopiér link*
 2. Under **Edit** and **Tracking code**, find the public `data-website-id`. Paste only that value between the quotes of `umamiWebsiteId` in [gallery.js](gallery.js). Never put a password or API key in the repository. An empty value disables the feature and hides the prompt.
 3. After publishing, visit the gallery, agree to analytics, open a painting and try Zoom. Check **Realtime** in Umami. For trends, use **Overview** and set the date range. In **Events**, filter by an action and open **Properties** to see counts by **Maleri**. Both languages use the Danish title.
 
-**Maleri åbnet** counts opening a painting or moving to another painting, including a direct link. It ignores gallery thumbnails that someone only scrolled past. **Zoom** counts entering magnification, once per zoom in from the full picture. **Udsnit vist** and **Foto skiftet** count thumbnail selections. **Hjemme hos jer** counts enlarged customer photos.
+**Maleri åbnet** counts opening a painting or moving to another painting, including a direct link. It ignores gallery thumbnails that someone only scrolled past. **Zoom** counts entering magnification, once per zoom in from the full picture. **Udsnit vist** and **Foto skiftet** count thumbnail selections. **Hjemme hos jer** is the original event name for enlarged customer photos. It stays the same in Umami so you can compare counts over time.
 
 **Klik på Instagram** counts clicks from a specific painting. **Instagram fra forsiden** counts the general profile links. **Link kopieret** and **Forespørgsel kopieret** count successful clipboard copies. These are signs of interest. They do not confirm a message or sale.
 
