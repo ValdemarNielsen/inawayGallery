@@ -67,14 +67,14 @@ Open the painting on the public site and select **Copy link** or **Kopiér link*
 ## Visitor statistics
 
 1. Sign up for [Umami Cloud](https://cloud.umami.is/signup). Choose the free Hobby plan and EU data region. Under **Websites** add **Inaway_Gallery** with domain `valdemarnielsen.github.io`.
-2. Under **Edit** and **Tracking code**, find the public `data-website-id`. Paste only that value between the quotes of `umamiWebsiteId` in [gallery.js](gallery.js). Never put a password or API key in the repository. An empty value disables the feature and hides the footer setting.
+2. Under **Edit** and **Tracking code**, find the public `data-website-id`. Paste only that value between the quotes of `umamiWebsiteId` in [gallery.js](gallery.js). Never put a password or API key in the repository. An empty value hides both the prompt and the footer setting.
 3. After publishing, open **Statistik** or **Analytics** in the footer, agree to analytics, open a painting and try Zoom. Check **Realtime** in Umami. For trends, use **Overview** and set the date range. In **Events**, filter by an action and open **Properties** to see counts by **Maleri**. Both languages use the Danish title.
 
 **Maleri åbnet** counts opening a painting or moving to another painting, including a direct link. It ignores gallery thumbnails that someone only scrolled past. **Zoom** counts entering magnification, once per zoom in from the full picture. **Udsnit vist** and **Foto skiftet** count thumbnail selections. **Hjemme hos jer** is the original event name for enlarged customer photos. It stays the same in Umami so you can compare counts over time.
 
 **Klik på Instagram** counts clicks from a specific painting. **Instagram fra forsiden** counts the general profile links. **Link kopieret** and **Forespørgsel kopieret** count successful clipboard copies. These are signs of interest. They do not confirm a message or sale.
 
-[insights.js](insights.js) loads Umami only on the production hostname and only after consent. The gallery never opens a popup. Visitors can opt in or withdraw using the footer. The figures exclude anyone who skips the setting, declines, uses supported privacy signals or blocks analytics. The site sends no enquiry text or URL parameters. If you change domains, update the hostname in that file and the existing website in Umami.
+[insights.js](insights.js) loads Umami only on the production hostname and only after consent. A small prompt appears until the visitor chooses yes or no. Visitors can change their choice in the footer under **Statistik** or **Analytics**. Edit the prompt in [text.js](text.js). The figures exclude anyone who skips the setting, declines, uses supported privacy signals or blocks analytics. The site sends no enquiry text or URL parameters. If you change domains, update the hostname in that file and the existing website in Umami.
 
 ## Other changes
 

@@ -2,8 +2,8 @@
 const translations = {
   da: {
     statsSettings: "Statistik", statsMore: "Læs mere",
-    statsQuestion: "Må Umami føre statistik over besøg?",
-    statsNote: "Inkl. enhedstype og klik. Du kan altid fortryde.",
+    statsQuestion: "Må Umami tælle besøg og klik?",
+    statsNote: "Inkl. enhedstype. Du kan altid fortryde.",
     statsInfo: "Jeg kan se, hvor besøgene kommer fra, og hvilke malerier I åbner. Umami gemmer statistikken i seks måneder. Du kan ændre dit valg under Statistik nederst på siden.",
     statsYes: "Ja tak", statsNo: "Nej tak",
     gallery: "Galleri", about: "Om mig", contact: "Kontakt", home: "Til forsiden",
@@ -27,10 +27,10 @@ const translations = {
   },
   en: {
     statsSettings: "Analytics", statsMore: "Learn more",
-    statsQuestion: "May Umami track gallery visits?",
-    statsNote: "Includes devices and clicks. Opt out anytime.",
+    statsQuestion: "May Umami count visits and clicks?",
+    statsNote: "Includes device type. Opt out anytime.",
     statsInfo: "I can see where visits come from and which paintings people open. Umami keeps the statistics for six months. You can change your choice under Analytics at the bottom of the page.",
-    statsYes: "Yes", statsNo: "No thanks",
+    statsYes: "Yes", statsNo: "No",
     gallery: "Gallery", about: "About me", contact: "Contact", home: "Home",
     zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit to screen",
     enlarge: "View full size",

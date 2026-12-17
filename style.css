@@ -242,16 +242,22 @@ footer a { gap: 10px }
 /* Optional analytics. The gallery works the same with either choice. */
 #stats-settings { min-height: 44px; text-decoration: underline; text-underline-offset: 4px }
 #stats-choice {
-  order: 2; flex-basis: 100%; text-align: center; padding-top: 16px;
-  margin-top: 12px; border-top: 1px solid var(--line); font-size: 15px;
+  position: fixed; z-index: 4; right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom));
+  width: min(266px, 100% - 20px); max-height: 85svh; overflow-y: auto;
+  background: var(--paper); padding: 10px 11px 8px; border: 1px solid var(--line);
+  border-radius: 6px; box-shadow: 0 3px 16px #251d1221; font-size: 14px; line-height: 1.35;
 }
-#stats-note { margin-top: 3px; font-size: 14px; color: var(--muted) }
-#stats-choice details { max-width: 46ch; margin: auto; font-size: 14px; color: var(--muted) }
-#stats-choice summary { cursor: pointer; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px }
-#stats-choice details p { margin-bottom: 12px }
-#stats-choice div { display: flex; gap: 10px; max-width: 260px; margin: auto }
-#stats-choice button { flex: 1; padding: 4px; font-size: 14px; border: 1px solid var(--ink); border-radius: 3px; min-height: 44px }
+#stats-choice:not([hidden]) { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px }
+#stats-choice > p, #stats-choice details[open], #stats-choice details[open] + div { grid-column: 1 / -1 }
+#stats-note { font-size: 13px; color: var(--muted); margin: 2px 0 5px }
+#stats-choice details { font-size: 13px; color: var(--muted) }
+#stats-choice summary { cursor: pointer; list-style: none; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px }
+#stats-choice summary::-webkit-details-marker { display: none }
+#stats-choice details p { margin-bottom: 10px; line-height: 1.5 }
+#stats-choice div { display: flex; gap: 6px }
+#stats-choice button { flex: 1; padding: 3px 4px; font-size: 14px; border: 1px solid var(--ink); border-radius: 3px; min-height: 38px }
 #stats-choice button:hover { background: #f0ece4 }
+body:has(dialog[open]) #stats-choice { display: none }
 @media (max-width: 440px) {
   footer { gap: 8px }
   #stats-settings { order: 1; flex-basis: 100% }

@@ -10,6 +10,7 @@
   const panel = document.getElementById("stats-choice");
   const settings = document.getElementById("stats-settings");
   const pending = [];
+  let openedFromFooter = false;
   let allowed = false;
   let loading = false;
   let counted = false;
@@ -74,7 +75,7 @@
 
   function choose(answer) {
     showChoice(false);
-    settings.focus({ preventScroll: true });
+    if (openedFromFooter) settings.focus({ preventScroll: true });
     try { localStorage.setItem(key, answer); } catch {}
     if (answer === "yes") enable();
     else {
@@ -92,10 +93,11 @@
 
   settings.hidden = false;
   settings.onclick = () => {
+    openedFromFooter = true;
     showChoice(panel.hidden);
     if (!panel.hidden) {
       panel.querySelector("summary").focus({ preventScroll: true });
-      panel.scrollIntoView({ block: "nearest" });
+      panel.querySelector("details").open = false;
     }
   };
   document.getElementById("stats-no").onclick = () => choose("no");
@@ -103,4 +105,5 @@
   let saved;
   try { saved = localStorage.getItem(key); } catch {}
   if (saved === "yes") enable();
+  else if (saved !== "no") showChoice(true);
 })();
