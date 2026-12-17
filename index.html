@@ -6,11 +6,11 @@
   <meta name="description" content="Inaway_Gallery. Håndmalede originaler i akryl. Se malerierne og kontakt mig på Instagram.">
   <title>Inaway_Gallery</title>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <link rel="preload" href="images/studio.webp" as="image">
   <script defer src="gallery.js?v=13"></script>
-  <script defer src="text.js?v=16"></script>
-  <script defer src="insights.js?v=16"></script>
+  <script defer src="text.js?v=17"></script>
+  <script defer src="insights.js?v=17"></script>
   <script defer src="zoom.js?v=9"></script>
   <script defer src="main.js?v=11"></script>
 </head>
@@ -41,6 +41,13 @@
       <a class="social" data-instagram target="_blank" rel="noopener noreferrer" aria-label="Instagram">
         <svg class="icon"><use href="#ig"/></svg>
       </a>
+      <button id="stats-settings" data-label="statsSettings" aria-controls="stats-choice" aria-expanded="false" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <title data-text="statsSettings"></title>
+          <path d="M12 2 3.5 5.5V11c0 5 3.4 8.6 8.5 11 5.1-2.4 8.5-6 8.5-11V5.5Z"/>
+          <path d="m8.5 11.8 2.4 2.4 4.8-5"/>
+        </svg>
+      </button>
       <div class="flags">
         <button data-lang="da" lang="da" title="Dansk" aria-label="Dansk">
           <svg viewBox="0 0 30 20" aria-hidden="true">
@@ -130,21 +137,16 @@
 
   <footer class="wrap">
     <span>© Inaway_Gallery</span>
-    <button id="stats-settings" data-text="statsSettings" aria-controls="stats-choice" aria-expanded="false" hidden></button>
     <a href="#top"><span data-text="top"></span><svg class="icon up"><use href="#arrow"/></svg></a>
-    <section id="stats-choice" aria-labelledby="stats-question" aria-describedby="stats-note" hidden>
-      <p id="stats-question" data-text="statsQuestion"></p>
-      <p id="stats-note" data-text="statsNote"></p>
-      <details>
-        <summary data-text="statsMore"></summary>
-        <p data-text="statsInfo"></p>
-      </details>
-      <div>
-        <button id="stats-no" data-text="statsNo"></button>
-        <button id="stats-yes" data-text="statsYes"></button>
-      </div>
-    </section>
   </footer>
+
+  <aside id="stats-choice" aria-labelledby="stats-question" hidden>
+    <p id="stats-question" data-text="statsQuestion"></p>
+    <div>
+      <button id="stats-no" data-text="statsNo"></button>
+      <button id="stats-yes" data-text="statsYes"></button>
+    </div>
+  </aside>
 
   <dialog id="painting-viewer" aria-labelledby="painting-title">
     <div class="viewer">

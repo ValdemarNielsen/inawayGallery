@@ -1,10 +1,8 @@
 // Public site copy. Keep the same keys in both languages.
 const translations = {
   da: {
-    statsSettings: "Statistik", statsMore: "Læs mere",
+    statsSettings: "Skift eller træk dit samtykke til statistik tilbage",
     statsQuestion: "Må Umami tælle besøg og klik?",
-    statsNote: "Inkl. enhedstype. Du kan altid fortryde.",
-    statsInfo: "Jeg kan se, hvor besøgene kommer fra, og hvilke malerier I åbner. Umami gemmer statistikken i seks måneder. Du kan ændre dit valg under Statistik nederst på siden.",
     statsYes: "Ja tak", statsNo: "Nej tak",
     gallery: "Galleri", about: "Om mig", contact: "Kontakt", home: "Til forsiden",
     zoomIn: "Zoom ind", zoomOut: "Zoom ud", fit: "Vis hele billedet",
@@ -26,10 +24,8 @@ const translations = {
     manual: "Markér og kopiér beskeden", result: "malerier", menu: "Menu"
   },
   en: {
-    statsSettings: "Analytics", statsMore: "Learn more",
+    statsSettings: "Change or withdraw analytics consent",
     statsQuestion: "May Umami count visits and clicks?",
-    statsNote: "Includes device type. Opt out anytime.",
-    statsInfo: "I can see where visits come from and which paintings people open. Umami keeps the statistics for six months. You can change your choice under Analytics at the bottom of the page.",
     statsYes: "Yes", statsNo: "No",
     gallery: "Gallery", about: "About me", contact: "Contact", home: "Home",
     zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit to screen",

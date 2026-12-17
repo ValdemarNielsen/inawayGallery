@@ -240,27 +240,23 @@ footer { flex-wrap: wrap; font-size: 14px; padding-block: 30px }
 footer a { gap: 10px }
 
 /* Optional analytics. The gallery works the same with either choice. */
-#stats-settings { min-height: 44px; text-decoration: underline; text-underline-offset: 4px }
+#stats-settings { padding: 10px 7px; color: var(--muted); margin-right: 8px }
+#stats-settings .icon { width: 18px; height: 18px }
+#stats-settings:hover { color: var(--ink) }
+.tools:has(#stats-settings:not([hidden])) .social { margin-right: 0 }
 #stats-choice {
   position: fixed; z-index: 4; right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom));
-  width: min(266px, 100% - 20px); max-height: 85svh; overflow-y: auto;
+  width: min(258px, 100% - 20px); max-height: 85svh; overflow-y: auto;
   background: var(--paper); padding: 10px 11px 8px; border: 1px solid var(--line);
   border-radius: 6px; box-shadow: 0 3px 16px #251d1221; font-size: 14px; line-height: 1.35;
 }
-#stats-choice:not([hidden]) { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px }
-#stats-choice > p, #stats-choice details[open], #stats-choice details[open] + div { grid-column: 1 / -1 }
-#stats-note { font-size: 13px; color: var(--muted); margin: 2px 0 5px }
-#stats-choice details { font-size: 13px; color: var(--muted) }
-#stats-choice summary { cursor: pointer; list-style: none; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px }
-#stats-choice summary::-webkit-details-marker { display: none }
-#stats-choice details p { margin-bottom: 10px; line-height: 1.5 }
+#stats-question { margin-bottom: 8px; text-align: center }
 #stats-choice div { display: flex; gap: 6px }
 #stats-choice button { flex: 1; padding: 3px 4px; font-size: 14px; border: 1px solid var(--ink); border-radius: 3px; min-height: 38px }
 #stats-choice button:hover { background: #f0ece4 }
 body:has(dialog[open]) #stats-choice { display: none }
 @media (max-width: 440px) {
   footer { gap: 8px }
-  #stats-settings { order: 1; flex-basis: 100% }
 }
 
 /* Painting viewer */
@@ -327,6 +323,7 @@ dialog::backdrop { background: #19160fd6 }
   .flags svg { width: 21px }
   .social { padding: 6px; margin-right: 4px }
   .social .icon { width: 20px }
+  #stats-settings { margin-right: 0; padding-inline: 5px }
   nav { display: none; top: 100%; background: var(--paper); width: 100%; padding: 8px 0 20px; justify-content: center }
   nav.open { display: flex; flex-wrap: wrap; gap: 2px 20px; padding-inline: 14px }
   .hero { display: flex; flex-direction: column; aspect-ratio: auto; background: #f4e7d5 }
@@ -372,6 +369,7 @@ dialog::backdrop { background: #19160fd6 }
 }
 @media (max-width: 365px) {
   .social { display: none }
+  .menu { margin-left: 4px }
   #share .icon { display: none }
 }
 @media (prefers-reduced-motion: no-preference) {
