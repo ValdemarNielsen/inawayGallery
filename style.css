@@ -107,9 +107,9 @@ h1 em { display: block; letter-spacing: -.048em }
 /* The label belongs to the preview so the full photograph stays unobstructed. */
 button[data-sold]::after {
   content: attr(data-sold); position: absolute; top: 12px; left: 12px; z-index: 1;
-  pointer-events: none; padding: 5px 10px 5px 22px; border-radius: 3px;
+  pointer-events: none; padding: 5px 10px; border-radius: 3px;
   font-size: 13px; line-height: 1.2; letter-spacing: .02em; color: var(--ink);
-  background: radial-gradient(circle at 12px center, #a23e2d 3px, transparent 3.5px) #fcfbf8f2;
+  background: #fcfbf8f2;
   box-shadow: 0 1px 5px #21170d20;
 }
 /* Let the frame and shadow indicate a click without moving the artwork. */
