@@ -74,6 +74,7 @@
 
   function choose(answer) {
     showChoice(false);
+    settings.focus({ preventScroll: true });
     try { localStorage.setItem(key, answer); } catch {}
     if (answer === "yes") enable();
     else {
@@ -92,12 +93,14 @@
   settings.hidden = false;
   settings.onclick = () => {
     showChoice(panel.hidden);
-    if (!panel.hidden) panel.querySelector("summary").focus({ preventScroll: true });
+    if (!panel.hidden) {
+      panel.querySelector("summary").focus({ preventScroll: true });
+      panel.scrollIntoView({ block: "nearest" });
+    }
   };
   document.getElementById("stats-no").onclick = () => choose("no");
   document.getElementById("stats-yes").onclick = () => choose("yes");
   let saved;
   try { saved = localStorage.getItem(key); } catch {}
   if (saved === "yes") enable();
-  else if (saved !== "no") showChoice(true);
 })();
