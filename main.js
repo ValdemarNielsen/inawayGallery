@@ -22,14 +22,24 @@ function description(painting) {
 }
 
 function isSold(painting) {
-  return painting.status === "sold" || customerPhotos.some(p => p.painting === painting.id);
+  if (painting.status !== undefined) return painting.status === "sold";
+  return customerPhotos.some(p => p.painting === painting.id);
 }
 
-function details(painting) {
-  return [
-    painting.medium?.[lang] || words.medium,
-    isSold(painting) ? words.sold : words[painting.status]
-  ].filter(Boolean).join(" · ");
+function details(painting, inGallery = false) {
+  const medium = painting.medium?.[lang] || words.medium;
+  const sold = isSold(painting);
+  if (inGallery && sold) return medium;
+  return [medium, sold ? words.sold : words[painting.status]].filter(Boolean).join(" · ");
+}
+
+function labelPreview(button, painting) {
+  const label = [words.open, painting[lang]];
+  if (isSold(painting)) {
+    button.dataset.sold = words.sold;
+    label.push(words.sold);
+  }
+  button.setAttribute("aria-label", label.join(" · "));
 }
 
 // Place each photo in the shortest column. Keep reading and keyboard order intact.
@@ -71,9 +81,9 @@ function renderGallery() {
     if (i >= 6 && painting.pixels) img.loading = "lazy";
     img.src = painting.image;
     card.querySelector(".name").textContent = painting[lang];
-    card.querySelector(".meta").textContent = details(painting);
+    card.querySelector(".meta").textContent = details(painting, true);
     const preview = card.querySelector(".photo");
-    preview.setAttribute("aria-label", words.open + " · " + painting[lang]);
+    labelPreview(preview, painting);
     preview.onclick = card.querySelector(".caption").onclick = () => openPainting(i);
     const expand = card.querySelector(".expand");
     expand.setAttribute("aria-label", words.enlarge + " · " + painting[lang]);
@@ -96,7 +106,7 @@ function setLanguage(code) {
   for (const node of all("[data-label]")) node.setAttribute("aria-label", words[node.dataset.label]);
   for (const button of all("[data-lang]")) button.setAttribute("aria-pressed", button.dataset.lang === lang);
   $("#featured").alt = description(featured);
-  $("#open-featured").setAttribute("aria-label", words.open + " · " + featured[lang]);
+  labelPreview($("#open-featured"), featured);
   renderGallery();
   renderHomes();
 }

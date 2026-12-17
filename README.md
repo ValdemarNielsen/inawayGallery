@@ -12,15 +12,14 @@ The gallery uses plain HTML, CSS and JavaScript. Open `index.html` in a browser 
 
 ```js
 {
+  da: "Morgen", en: "Morning",
+  status: "available",
   id: "morning",
   image: "images/morning.jpg",
   category: "abstract",
-  da: "Morgen",
-  en: "Morning",
   altDa: "Lyseblå og gyldne penselstrøg over en mørk horisont.",
   altEn: "Pale blue and golden strokes above a dark horizon.",
-  size: "80 × 60",
-  status: "available"
+  size: "80 × 60"
 },
 ```
 
@@ -28,7 +27,9 @@ Give each painting a unique id. Set category to `abstract` or `figure`. The orde
 
 Each painting has its own `size` field in [gallery.js](gallery.js). Replace `size: ""` with `size: "80 × 60"` for a painting 80 cm wide and 60 cm tall. You can also type `80 x 60`. The detail view adds cm automatically and labels the order in both languages. Leave the field empty to hide the size row. The optional `pixels` field reserves space while a photo loads. Omit it or update it when replacing a photo. To override the default acrylic label, include a field such as `medium: { da: "Olie", en: "Oil" },`.
 
-Omit `status` for unconfirmed availability. Set it to `"available"` to show that the work is for sale, or `"sold"` to remove the enquiry controls and mark the work sold. Visitors can copy an enquiry and paste it into Instagram. Messages, prices and payment are handled privately.
+## Mark a painting as sold
+
+In [gallery.js](gallery.js), find the title. Edit the `status` line immediately below it. Use `status: ""` to leave it unmarked. Set `status: "available"` to show that a work is for sale. Set `status: "sold"` to add a small **Solgt** or **Sold** label to its preview and hide purchase enquiries. Visitors can still open, zoom and share the painting. Messages, prices and payment are handled privately.
 
 ## Add photos of the same painting
 
@@ -51,7 +52,7 @@ customerPhotos: [
 ],
 ```
 
-A plain filename adds a standalone photo. The optional `painting` ID also adds that photo to the matching painting’s thumbnails and marks the work sold while it is linked. Use `status: "sold"` on the painting itself to keep it sold after you remove the photo. The optional Danish and English descriptions are for screen readers. Photos are displayed without names, captions or purchasing controls.
+A plain filename adds a standalone photo. The optional `painting` ID also adds that photo to the matching painting’s thumbnails and marks the work sold if the painting has no status field. An explicit status always takes priority, including an empty string. The optional Danish and English descriptions are for screen readers. Photos are displayed without names, captions or purchasing controls.
 
 ## View and zoom
 

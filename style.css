@@ -76,7 +76,7 @@ nav a:hover::after, [aria-pressed=true]::after, .filters button:hover::after { t
     -.28vw .38vw .5vw #42281266, -.86vw 1.1vw 1.2vw #5336214f, -1.5vw 1.5vw 2.7vw #6a402433;
   width: max-content;
 }
-#open-featured { display: block }
+#open-featured { display: block; position: relative }
 .frame img { max-width: 38vw; max-height: 24.7vw; width: auto; height: auto; object-fit: contain; border: .17vw solid #413122 }
 .frame::after { content: ""; pointer-events: none; position: absolute; inset: .42vw; box-shadow: inset .17vw .15vw .36vw #2615078f; background: linear-gradient(115deg,#512c130f,#ffcf7e08) }
 .welcome { padding-left: 10.1vw; padding-bottom: .6vw }
@@ -104,6 +104,14 @@ h1 em { display: block; letter-spacing: -.048em }
 .card .caption { grid-area: 2 / 1; text-align: left }
 .photo { display: block; position: relative; background: #eee9e0; transition: box-shadow .25s ease }
 .photo img { width: 100%; height: auto; object-fit: contain }
+/* The label belongs to the preview so the full photograph stays unobstructed. */
+button[data-sold]::after {
+  content: attr(data-sold); position: absolute; top: 12px; left: 12px; z-index: 1;
+  pointer-events: none; padding: 5px 10px 5px 22px; border-radius: 3px;
+  font-size: 13px; line-height: 1.2; letter-spacing: .02em; color: var(--ink);
+  background: radial-gradient(circle at 12px center, #a23e2d 3px, transparent 3.5px) #fcfbf8f2;
+  box-shadow: 0 1px 5px #21170d20;
+}
 /* Let the frame and shadow indicate a click without moving the artwork. */
 .expand {
   position: absolute; z-index: 1; bottom: 14px; right: 14px; width: 40px; height: 40px;
