@@ -242,16 +242,19 @@ footer a { gap: 10px }
 /* Optional analytics. The gallery works the same with either choice. */
 #stats-settings { min-height: 44px; text-decoration: underline; text-underline-offset: 4px }
 #stats-choice {
-  position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); right: 16px; z-index: 4;
-  width: min(390px, 100% - 32px); padding: 18px 20px; font-size: 15px;
+  position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); right: 12px; z-index: 4;
+  width: min(310px, 100% - 24px); padding: 12px 14px; font-size: 15px; line-height: 1.4;
   max-height: 80svh; overflow-y: auto; background: var(--paper); color: var(--ink);
   border: 1px solid var(--line); box-shadow: 0 6px 24px #251d1226; border-radius: 6px;
 }
-#stats-choice details { margin: 8px 0 14px; font-size: 14px; color: var(--muted) }
-#stats-choice summary { cursor: pointer }
-#stats-choice details p { margin-top: 6px }
-#stats-choice div { display: flex; gap: 10px }
-#stats-choice button { flex: 1; border: 1px solid var(--ink); border-radius: 3px; min-height: 44px }
+#stats-choice:not([hidden]) { display: grid; grid-template-columns: 1fr 1.75fr; column-gap: 8px; align-items: center }
+#stats-choice > p, #stats-choice details[open], #stats-choice details[open] + div { grid-column: 1 / -1 }
+#stats-note { margin: 2px 0 8px; font-size: 13px; color: var(--muted) }
+#stats-choice details { font-size: 14px; color: var(--muted) }
+#stats-choice summary { cursor: pointer; padding: 10px 0; text-decoration: underline; text-underline-offset: 3px }
+#stats-choice details p { margin-bottom: 12px }
+#stats-choice div { display: flex; gap: 6px }
+#stats-choice button { flex: 1; padding: 4px; font-size: 14px; border: 1px solid var(--ink); border-radius: 3px; min-height: 40px }
 #stats-choice button:hover { background: #f0ece4 }
 body:has(dialog[open]) #stats-choice { display: none }
 @media (max-width: 440px) {

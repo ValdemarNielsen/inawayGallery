@@ -2,8 +2,9 @@
 const translations = {
   da: {
     statsSettings: "Statistik", statsMore: "Læs mere",
-    statsQuestion: "Må Umami føre statistik over besøg, enhedstyper og klik for Inaway_Gallery? Du kan altid fortryde under Statistik.",
-    statsInfo: "Jeg kan se, hvor besøgene kommer fra, og hvilke malerier I åbner. Umami gemmer statistikken i seks måneder.",
+    statsQuestion: "Må Umami føre statistik over besøg?",
+    statsNote: "Inkl. enhedstype og klik. Du kan altid fortryde.",
+    statsInfo: "Jeg kan se, hvor besøgene kommer fra, og hvilke malerier I åbner. Umami gemmer statistikken i seks måneder. Du kan ændre dit valg under Statistik nederst på siden.",
     statsYes: "Ja tak", statsNo: "Nej tak",
     gallery: "Galleri", about: "Om mig", contact: "Kontakt", home: "Til forsiden",
     zoomIn: "Zoom ind", zoomOut: "Zoom ud", fit: "Vis hele billedet",
@@ -26,9 +27,10 @@ const translations = {
   },
   en: {
     statsSettings: "Analytics", statsMore: "Learn more",
-    statsQuestion: "May Umami count visits, device types and clicks for Inaway_Gallery? You can opt out anytime under Analytics.",
-    statsInfo: "I can see where visits come from and which paintings people open. Umami keeps the statistics for six months.",
-    statsYes: "Yes, allow", statsNo: "No thanks",
+    statsQuestion: "May Umami track gallery visits?",
+    statsNote: "Includes devices and clicks. Opt out anytime.",
+    statsInfo: "I can see where visits come from and which paintings people open. Umami keeps the statistics for six months. You can change your choice under Analytics at the bottom of the page.",
+    statsYes: "Yes", statsNo: "No thanks",
     gallery: "Gallery", about: "About me", contact: "Contact", home: "Home",
     zoomIn: "Zoom in", zoomOut: "Zoom out", fit: "Fit to screen",
     enlarge: "View full size",
