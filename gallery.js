@@ -36,7 +36,7 @@ const gallery = {
     },
     {
       da: "Farverytmer", en: "Rhythms of colour",
-      status: "sold",
+      status: "",
       id: "rhythm", image: "src/assets/pictures/abstractredone.jpg", pixels: [985, 653], category: "abstract",
       size: "", photos: [], detail: "42% 52%",
       altDa: "Et lysende orange bånd gennem lag af pink, blå og grøn.",
@@ -84,7 +84,7 @@ const gallery = {
     },
     {
       da: "Røde lag", en: "Layers of red",
-      status: "",
+      status: "sold",
       id: "red", image: "src/assets/pictures/redpainting.jpg", pixels: [2831, 1925], category: "abstract",
       size: "", photos: [], detail: "54% 46%",
       altDa: "Overlappende felter i vinrødt, rosa og guld med tynde lyse streger.",
