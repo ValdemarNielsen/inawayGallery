@@ -1,0 +1,118 @@
+# The editor manages artwork only. Site settings stay in gallery.js.
+media:
+  - name: artworks
+    label: Fotos
+    input: src/assets/pictures
+    output: /src/assets/pictures
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: random
+
+content:
+  - name: gallery
+    label: Galleri
+    type: file
+    path: paintings.json
+    operations: false
+    fields:
+      - name: paintings
+        label: Malerier
+        description: "Åbn et maleri for at rette det. Træk i listen for at flytte det op eller ned. Husk at gemme."
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{index}. {da}"
+        fields:
+          - name: image
+            label: Foto af maleriet
+            type: image
+            required: true
+          - name: da
+            label: Titel
+            type: string
+            required: true
+          - name: en
+            label: Engelsk titel
+            type: string
+            description: "Lad feltet stå tomt for at bruge den danske titel."
+          - name: status
+            label: Salg
+            type: select
+            default: unmarked
+            options:
+              values:
+                - { value: unmarked, label: Ingen markering }
+                - { value: available, label: Til salg }
+                - { value: sold, label: Solgt }
+          - name: size
+            label: Mål i cm
+            description: "Bredde × højde, fx 80 x 60."
+            type: string
+          - name: category
+            label: Motiv
+            type: select
+            required: true
+            default: abstract
+            options:
+              values:
+                - { value: abstract, label: Abstrakt }
+                - { value: figure, label: Figurativt }
+          - name: infoDa
+            label: Om maleriet
+            type: text
+          - name: infoEn
+            label: Om maleriet på engelsk
+            type: text
+          - name: column
+            label: Kolonne på computer
+            type: select
+            default: auto
+            description: "Vælg en kolonne eller lad galleriet fordele malerierne."
+            options:
+              values:
+                - { value: auto, label: Automatisk }
+                - { value: left, label: Venstre }
+                - { value: middle, label: Midten }
+                - { value: right, label: Højre }
+          - name: position
+            label: Plads i kolonnen
+            description: "Vælg først en kolonne. Skriv 1 for øverst, 2 for næste plads, eller lad feltet stå tomt for at følge listen."
+            type: number
+            options:
+              min: 1
+          - name: photos
+            label: Flere fotos
+            type: image
+            options:
+              multiple: true
+              unique: true
+          - name: medium
+            label: Materiale
+            description: "Lad felterne stå tomme for akryl."
+            type: object
+            fields:
+              - { name: da, label: Dansk, type: string }
+              - { name: en, label: Engelsk, type: string }
+          - name: altDa
+            label: Billedtekst til skærmlæser
+            type: string
+          - name: altEn
+            label: Billedtekst til skærmlæser på engelsk
+            type: string
+          # Keep the original short links. New entries use an automatic UUID.
+          - name: id
+            type: string
+            hidden: true
+          - name: uid
+            type: uuid
+            hidden: true
+            options:
+              generate: false
+          - name: pixels
+            type: number
+            list: true
+            hidden: true
+          - name: detail
+            type: string
+            hidden: true

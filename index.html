@@ -6,13 +6,14 @@
   <meta name="description" content="Inaway_Gallery. Håndmalede originaler i akryl. Se malerierne og kontakt mig på Instagram.">
   <title>Inaway_Gallery</title>
   <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=19">
   <link rel="preload" href="images/studio.webp" as="image">
-  <script defer src="gallery.js?v=18"></script>
+  <script defer src="collection.js?v=19"></script>
+  <script defer src="gallery.js?v=19"></script>
   <script defer src="text.js?v=17"></script>
   <script defer src="insights.js?v=17"></script>
   <script defer src="zoom.js?v=9"></script>
-  <script defer src="main.js?v=11"></script>
+  <script defer src="main.js?v=19"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -71,13 +72,14 @@
   </header>
 
   <main>
+    <div class="wrap" id="load-message" role="status" hidden></div>
     <section class="hero">
       <div class="welcome">
         <h1><span data-text="title"></span><em data-text="emphasis"></em></h1>
         <a class="button" href="#gallery"><span data-text="browse"></span><svg class="icon"><use href="#arrow"/></svg></a>
       </div>
       <div class="room">
-        <div class="frame">
+        <div class="frame" hidden>
           <button id="open-featured"><img id="featured" fetchpriority="high" alt=""></button>
           <button class="expand" data-label="enlarge"><svg class="icon"><use href="#expand"/></svg></button>
         </div>
@@ -175,6 +177,7 @@
         <div aria-live="polite">
           <h2 id="painting-title"></h2>
           <div id="facts"></div>
+          <p id="painting-info" hidden></p>
           <div id="dimensions" hidden>
             <span data-text="dimensions"></span>
             <strong id="size"></strong>

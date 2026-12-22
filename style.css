@@ -288,6 +288,10 @@ dialog::backdrop { background: #19160fd6 }
 #share:hover span { text-decoration: underline; text-underline-offset: 4px }
 #share-url { width: 100%; padding: 8px; border: 1px solid var(--line) }
 .details { align-self: center; padding: 60px clamp(28px, 3vw, 70px) }
+#load-message { padding-block: 20px; text-align: center }
+#load-message input { display: block; margin: 12px auto; max-width: 100% }
+#painting-info { white-space: pre-line; line-height: 1.55; margin: 12px 0 }
+#painting-info, .details h2, .name { overflow-wrap: anywhere }
 .details h2 { font-size: clamp(40px, 3.5vw, 64px); margin-block: 12px }
 #dimensions:not([hidden]) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 16px; margin-top: 16px }
 #dimensions span { font-size: 15px; color: var(--muted) }

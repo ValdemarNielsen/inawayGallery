@@ -2,42 +2,48 @@
 
 [Open in Danish](https://valdemarnielsen.github.io/inawayGallery/?lang=da) · [Open in English](https://valdemarnielsen.github.io/inawayGallery/?lang=en) · [Instagram](https://www.instagram.com/inaway_gallery/)
 
-The gallery uses plain HTML, CSS and JavaScript. Open `index.html` in a browser to preview a downloaded copy. No installation or build is needed. GitHub Pages publishes changes committed to the root of `main`.
+## Sådan retter du galleriet
 
-## Add a painting
+1. Åbn [Pages CMS](https://app.pagescms.org/) med den mailadresse, du har fået invitationen på. Vælg **inawayGallery** og **Galleri**.
+2. Åbn et maleri, eller tilføj et nyt under **Malerier**. Vælg et foto og skriv titlen. Du kan bruge JPG, PNG, WebP eller AVIF. Vælg et billede, du vil dele offentligt. Selve filen bliver offentlig, når du uploader den.
+3. Vælg **Motiv** og **Salg**. Skriv eventuelt mål, fx **80 x 60** for 80 cm i bredden og 60 cm i højden. Under **Om maleriet** kan du skrive en kort tekst. Hvis du springer den engelske titel eller tekst over, vises den danske.
+4. Træk maleriet op eller ned på listen. Det bestemmer rækkefølgen på mobilen og i billedviseren. På store skærme kan du også vælge **Kolonne på computer** og **Plads i kolonnen**. Vælg fx **Højre** og skriv **1** for at sætte det øverst til højre. Vælg **Automatisk** for at lade galleriet fordele billederne.
+5. Gem med **Save**. Vent, mens GitHub udgiver ændringen, og se derefter [galleriet](https://valdemarnielsen.github.io/inawayGallery/).
 
-1. Open [images](images) and choose **Add file** then **Upload files**. Upload a JPG or WebP photo. A simple file name such as `morning.jpg` works well. Check the spelling and capital letters.
-2. Open [gallery.js](gallery.js), select the pencil and paste the example below immediately after `paintings: [`. Keep the comma after the closing brace. Change the example values.
-3. Commit the change. Open the website after GitHub Pages finishes publishing and try both flags.
+**Er et maleri solgt?** Åbn det i listen, vælg **Solgt** under **Salg**, og gem. Behold billedet, så det stadig kan ses og deles. Vælg **Ingen markering** for at fjerne mærket.
 
-```js
+## Owner setup
+
+Sign in to [Pages CMS](https://app.pagescms.org/) with GitHub. Install its GitHub App on **Only select repositories** and select **ValdemarNielsen/inawayGallery** alone. Open the project on **main**. Under **Collaborators**, invite just the artist by email. She signs in using that email and does not need your password or a GitHub account. Use the free plan and Git storage. No access keys or editor email addresses go in this public repository.
+
+[.pages.yml](.pages.yml) exposes only the painting list and the painting photo folder in the editor. The site code, contact settings and analytics are separate. GitHub Pages publishes the root of `main`. To recover an accidental change, use the GitHub history for the file and restore any missing photos too.
+
+## Edit paintings manually
+
+The form and the website both use [paintings.json](paintings.json). Upload photos to [src/assets/pictures](src/assets/pictures). Insert an object in the `paintings` list, separating objects with commas. Keep double quotes and leave out trailing commas. A minimal example is shown below.
+
+```json
 {
-  da: "Morgen", en: "Morning",
-  status: "available",
-  id: "morning",
-  image: "images/morning.jpg",
-  category: "abstract",
-  altDa: "Lyseblå og gyldne penselstrøg over en mørk horisont.",
-  altEn: "Pale blue and golden strokes above a dark horizon.",
-  size: "80 × 60"
-},
+  "da": "Morgen",
+  "en": "Morning",
+  "status": "unmarked",
+  "id": "morning",
+  "image": "/src/assets/pictures/morning.jpg",
+  "category": "abstract",
+  "size": "80 × 60",
+  "column": "right",
+  "position": 1
+}
 ```
 
-Give each painting a unique id. Set category to `abstract` or `figure`. The order of the entries controls the browsing order. The gallery keeps each photograph's proportions. The first 14 photos are in [the original folder](src/assets/pictures). Their titles are working descriptions from the photographs.
+* Use a unique `id` for manual entries. New CMS entries use `uid` automatically. Both work for share links, featured paintings and customer photos. Leave existing identifiers unchanged.
+* Set `status` to `sold`, `available` or `unmarked`. Sold paintings remain interactive and hide the purchase enquiry.
+* Set `category` to `abstract` or `figure`. The list controls phone and viewer order. On a three column screen choose `left`, `middle`, `right` or `auto`. An optional `position` starts at 1 for each chosen column. Ties follow list order. Out of range positions go at the end. Smaller layouts adapt automatically.
+* Use `infoDa` and `infoEn` for public notes. Use `altDa` and `altEn` for screen reader descriptions. The optional `medium` object accepts `da` and `en` labels and defaults to acrylic.
+* The optional `size` uses width × height in cm. Leave it empty to hide it. `pixels` reserves space while an image loads. Omit it for new work.
+* For extra photographs use an array such as `"photos": ["/src/assets/pictures/edge.jpg"]`. The optional `detail` value, e.g. `"45% 36%"`, determines the centre of a magnified view of the original.
 
-Each painting has its own `size` field in [gallery.js](gallery.js). Replace `size: ""` with `size: "80 × 60"` for a painting 80 cm wide and 60 cm tall. You can also type `80 x 60`. The detail view adds cm automatically and labels the order in both languages. Leave the field empty to hide the size row. The optional `pixels` field reserves space while a photo loads. Omit it or update it when replacing a photo. To override the default acrylic label, include a field such as `medium: { da: "Olie", en: "Oil" },`.
-
-## Mark a painting as sold
-
-In [gallery.js](gallery.js), find the title. Edit the `status` line immediately below it. Use `status: ""` to leave it unmarked. Set `status: "available"` to show that a work is for sale. Set `status: "sold"` to add a small **Solgt** or **Sold** label to its preview and hide purchase enquiries. Visitors can still open, zoom and share the painting. Messages, prices and payment are handled privately.
-
-## Add photos of the same painting
-
-Upload the extra files to [images](images). In [gallery.js](gallery.js), find the painting and replace its empty `photos: []` with `photos: ["images/edge.jpg", "images/frame.jpg"]`, using your own filenames. Keep the comma following the list. The original photograph always opens first. Thumbnails follow the order of the list.
-
-For a more descriptive thumbnail, you can replace a filename in the list with an object such as `{ image: "images/edge.jpg", da: "Lærredets kant", en: "Canvas edge" }`.
-
-The optional `detail` field adds a magnified view of the existing photograph. The two percentages set its horizontal and vertical focal point. Remove the field to omit the detail view. If there are no other views, the thumbnail row disappears automatically.
+For a downloaded copy, open `index.html` and choose the adjacent `paintings.json` when prompted. Alternatively serve the folder with a local web server. The published website loads the file automatically. No build is needed.
 
 ## Customer photographs
 
@@ -62,7 +68,7 @@ The viewer in [zoom.js](zoom.js) also handles customer photographs. For the clea
 
 ## Share a painting
 
-Open the painting on the public site and select **Copy link** or **Kopiér link**. The link opens that painting in the current language, for example [Geometri](https://valdemarnielsen.github.io/inawayGallery/?painting=geometry&lang=da). Keep the painting's `id` unchanged when updating its name or moving it in the gallery so existing links continue to work.
+Open the painting on the public site and select **Copy link** or **Kopiér link**. The link opens that painting in the current language, for example [Geometri](https://valdemarnielsen.github.io/inawayGallery/?painting=geometry&lang=da). Keep the painting's `id` or `uid` unchanged when updating its name or moving it in the gallery so existing links continue to work.
 
 ## Visitor statistics
 
@@ -78,7 +84,7 @@ Open the painting on the public site and select **Copy link** or **Kopiér link*
 
 ## Other changes
 
-* Set `featured` in [gallery.js](gallery.js) to the id of the painting you want on the wall. A landscape image close to 7:5 fits well. The frame is a visual mockup and does not indicate the painting's real size. The room background is generated. The photo of the painting is separate.
+* Set `featured` in [gallery.js](gallery.js) to the `id` or `uid` of the painting you want on the wall. A landscape image close to 7:5 fits well. The frame is a visual mockup and does not indicate the painting's real size. The room background is generated. The photo of the painting is separate.
 * Change `instagram` in the same file to update all contact links. Use the account name without @.
 * Edit the Danish and English artist introduction, contact text and labels in [text.js](text.js). The flag buttons remember the last selection. A link ending in `?lang=da` or `?lang=en` opens that language directly.
 * [style.css](style.css) controls spacing, colours, typography and screen sizes. [index.html](index.html) contains the page structure. [main.js](main.js) handles interactions and layout. The signature is in [images/signature.svg](images/signature.svg).

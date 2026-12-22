@@ -9,7 +9,7 @@ const customerPhotos = (gallery.customerPhotos || []).map(item =>
   typeof item === "string" ? { image: item } : item
 );
 let homeIndex = 0;
-const featured = gallery.paintings.find(p => p.id === gallery.featured) || gallery.paintings[0];
+let featured;
 const instagram = "https://www.instagram.com/" + gallery.instagram + "/";
 let filter = "all";
 let selection = [];
@@ -27,7 +27,7 @@ function isSold(painting) {
 }
 
 function details(painting, inGallery = false) {
-  const medium = painting.medium?.[lang] || words.medium;
+  const medium = painting.medium?.[lang] || painting.medium?.da || words.medium;
   const sold = isSold(painting);
   if (inGallery && sold) return medium;
   return [medium, sold ? words.sold : words[painting.status]].filter(Boolean).join(" · ");
@@ -42,21 +42,23 @@ function labelPreview(button, painting) {
   button.setAttribute("aria-label", label.join(" · "));
 }
 
-// Place each photo in the shortest column. Keep reading and keyboard order intact.
+// Desktop positions never change phone, keyboard or viewer order.
 function layout() {
   const style = getComputedStyle(works);
   const columns = Number(style.getPropertyValue("--columns"));
   // The phone layout stacks paintings in normal document order.
   if (columns === 1) return;
   const gap = Math.max(34, parseFloat(style.columnGap) * 1.3);
-  const heights = Array(columns).fill(0);
   const cards = [...works.children];
-  const sizes = cards.map(card => Math.ceil(card.getBoundingClientRect().height));
-  cards.forEach((card, i) => {
-    const column = heights.indexOf(Math.min(...heights));
-    card.style.gridColumn = column + 1;
-    card.style.gridRow = (heights[column] + 1) + " / span " + Math.max(1, sizes[i]);
-    heights[column] += Math.ceil(sizes[i] + gap);
+  const sizes = cards.map(card => Math.max(1, Math.ceil(card.getBoundingClientRect().height)));
+  const groups = arrangePaintings(selection, columns, sizes, gap);
+  groups.forEach((group, column) => {
+    let row = 1;
+    for (const i of group) {
+      cards[i].style.gridColumn = column + 1;
+      cards[i].style.gridRow = row + " / span " + sizes[i];
+      row += Math.ceil(sizes[i] + gap);
+    }
   });
 }
 const observer = new ResizeObserver(layout);
@@ -105,6 +107,7 @@ function setLanguage(code) {
   for (const node of all("[data-text]")) node.textContent = words[node.dataset.text];
   for (const node of all("[data-label]")) node.setAttribute("aria-label", words[node.dataset.label]);
   for (const button of all("[data-lang]")) button.setAttribute("aria-pressed", button.dataset.lang === lang);
+  if (!featured) return;
   $("#featured").alt = description(featured);
   labelPreview($("#open-featured"), featured);
   renderGallery();
@@ -239,6 +242,9 @@ function openPainting(i, fromHistory = false) {
   $("#painting-title").textContent = painting[lang];
   $("#position").textContent = (index + 1) + " / " + selection.length;
   $("#facts").textContent = details(painting);
+  const info = (lang === "en" && painting.infoEn) || painting.infoDa || "";
+  $("#painting-info").textContent = info;
+  $("#painting-info").hidden = !info;
   const size = painting.size?.trim().replace(/\s*cm$/i, "").replace(/\s*[x×]\s*/i, " × ");
   $("#dimensions").hidden = !size;
   $("#size").textContent = size ? size + " cm" : "";
@@ -342,25 +348,42 @@ for (const link of all("[data-instagram]")) {
   });
 }
 $("#username").textContent = "@" + gallery.instagram;
-if (featured.pixels) $("#featured").style.aspectRatio = "auto " + featured.pixels.join(" / ");
-$("#featured").src = featured.image;
-$("#open-featured").onclick = () => showById(featured.id);
-$(".frame .expand").onclick = () => zoom.open($("#featured"), { painting: featured.id });
-
-const initialURL = new URL(location.href);
-let initial = initialURL.searchParams.get("lang");
+let initial = new URL(location.href).searchParams.get("lang");
 try { initial ||= localStorage.getItem("inawayLanguage"); } catch {}
 setLanguage(initial);
-const linkedPainting = initialURL.searchParams.get("painting");
-if (linkedPainting) {
-  // A visitor following a shared link can close the viewer and keep exploring.
-  if (location.protocol !== "file:" && !history.state?.viewer) {
-    initialURL.searchParams.delete("painting");
-    history.replaceState(null, "", initialURL);
+
+async function startCollection() {
+  const message = $("#load-message");
+  try {
+    gallery.paintings = preparePaintings(await readCollection(message, lang));
+  } catch (error) {
+    console.error(error);
+    message.textContent = lang === "en" ? "The paintings could not load. Please reload the page."
+      : "Malerierne kunne ikke indlæses. Prøv at genindlæse siden.";
+    message.hidden = false;
+    return;
   }
-  showById(linkedPainting, Boolean(history.state?.viewer));
+  message.hidden = true;
+  featured = gallery.paintings.find(p => p.id === gallery.featured) || gallery.paintings[0];
+  if (featured.pixels) $("#featured").style.aspectRatio = "auto " + featured.pixels.join(" / ");
+  $("#featured").src = featured.image;
+  $("#open-featured").onclick = () => showById(featured.id);
+  $(".frame .expand").onclick = () => zoom.open($("#featured"), { painting: featured.id });
+  $(".frame").hidden = false;
+  setLanguage(lang);
+  const initialURL = new URL(location.href);
+  const linkedPainting = initialURL.searchParams.get("painting");
+  if (linkedPainting && gallery.paintings.some(p => p.id === linkedPainting)) {
+    if (location.protocol !== "file:" && !history.state?.viewer) {
+      initialURL.searchParams.delete("painting");
+      history.replaceState(null, "", initialURL);
+    }
+    showById(linkedPainting, Boolean(history.state?.viewer));
+  }
+  if (history.state?.zoomPhoto) zoom.syncHistory(history.state.zoomPhoto, selectHome);
 }
-if (history.state?.zoomPhoto) zoom.syncHistory(history.state.zoomPhoto, selectHome);
+startCollection();
+
 // Ignore height changes when a phone's address bar appears or disappears.
 let pageWidth = window.innerWidth;
 window.addEventListener("resize", () => {
