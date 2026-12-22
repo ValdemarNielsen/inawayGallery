@@ -40,7 +40,7 @@ The form and the website both use [paintings.json](paintings.json). Upload photo
 * Set `status` to `sold`, `available` or `unmarked`. Sold paintings remain interactive and hide the purchase enquiry.
 * Set `category` to `abstract` or `figure`. The list controls phone and viewer order. On a three column screen choose `left`, `middle`, `right` or `auto`. An optional `position` starts at 1 for each chosen column. Ties follow list order. Out of range positions go at the end. Smaller layouts adapt automatically.
 * Use `infoDa` and `infoEn` for public notes. Use `altDa` and `altEn` for screen reader descriptions. The optional `medium` object accepts `da` and `en` labels and defaults to acrylic.
-* The optional `size` uses width × height in cm. Leave it empty to hide it. `pixels` reserves space while an image loads. Omit it for new work.
+* Enter width × height in **Mål i cm** in Pages CMS (`size` in the file), for example `80 x 60`. The painting viewer shows **80 × 60 cm**. A blank field displays “Ikke oplyst” or “Not listed”. The separate `pixels` field reserves space while the photo loads. Omit it for new work.
 * For extra photographs use an array such as `"photos": ["/src/assets/pictures/edge.jpg"]`. The optional `detail` value, e.g. `"45% 36%"`, determines the centre of a magnified view of the original.
 
 For a downloaded copy, open `index.html` and choose the adjacent `paintings.json` when prompted. Alternatively serve the folder with a local web server. The published website loads the file automatically. No build is needed.

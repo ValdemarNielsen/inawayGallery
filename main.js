@@ -242,12 +242,12 @@ function openPainting(i, fromHistory = false) {
   $("#painting-title").textContent = painting[lang];
   $("#position").textContent = (index + 1) + " / " + selection.length;
   $("#facts").textContent = details(painting);
+  const size = painting.size.trim().replace(/\s*cm(?=\s*[x×]|$)/gi, "").replace(/(\d)\s*[x×]\s*(?=\d)/i, "$1 × ");
+  $("#size").textContent = size ? size + " cm" : words.noSize;
+  $("#size").classList.toggle("missing", !size);
   const info = (lang === "en" && painting.infoEn) || painting.infoDa || "";
   $("#painting-info").textContent = info;
   $("#painting-info").hidden = !info;
-  const size = painting.size?.trim().replace(/\s*cm$/i, "").replace(/\s*[x×]\s*/i, " × ");
-  $("#dimensions").hidden = !size;
-  $("#size").textContent = size ? size + " cm" : "";
   $("#inquiry").hidden = isSold(painting);
   $("#question").textContent = painting.status === "available" ? words.askAvailable : words.ask;
   $("#copy").textContent = words.copy;

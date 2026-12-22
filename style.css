@@ -132,7 +132,7 @@ button.expand:focus-visible { pointer-events: auto }
   #home-photo:hover .expand, .card:hover .expand, .frame:hover .expand { opacity: 1 }
   .card:hover button.expand, .frame:hover button.expand { pointer-events: auto }
 }
-.caption { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; justify-content: space-between }
+.caption { display: flex; align-items: center; flex-wrap: wrap; gap: 1px 12px; margin-top: 8px; justify-content: space-between }
 .name { font: clamp(26px, 2.1vw, 42px)/1.1 var(--serif); letter-spacing: -.025em }
 .meta { color: var(--muted); font-size: 14px }
 
@@ -293,8 +293,8 @@ dialog::backdrop { background: #19160fd6 }
 #painting-info { white-space: pre-line; line-height: 1.55; margin: 12px 0 }
 #painting-info, .details h2, .name { overflow-wrap: anywhere }
 .details h2 { font-size: clamp(40px, 3.5vw, 64px); margin-block: 12px }
-#dimensions:not([hidden]) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 16px; margin-top: 16px }
-#dimensions span { font-size: 15px; color: var(--muted) }
+#dimensions { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin-top: 5px }
+#dimensions span, #size.missing { font-size: 15px; color: var(--muted) }
 #dimensions strong { font-size: 18px; font-weight: 400; font-variant-numeric: tabular-nums }
 #facts, #position { color: var(--muted); font-size: 15px }
 .stepper { gap: 8px; margin-left: -10px }
